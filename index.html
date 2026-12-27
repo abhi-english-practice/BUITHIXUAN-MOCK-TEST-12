@@ -1,0 +1,3556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 12 English — First Semester Final Exam (Code 1287)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso-bg: #21130D;
+      --cocoa-hero: #352118;
+      --cocoa-bar: #2D1B13;
+      --cocoa-border: #593D2D;
+      --coffee-mid: #6B4632;
+      --coffee-hover: #7D533C;
+      --cream-card: #FDF8EF;
+      --cream-panel: #F6EFE4;
+      --cream-soft: #EFE5D5;
+      --tan-border: #E3D3BD;
+      --tan-strong: #D4BFA2;
+      --ink: #2C1A12;
+      --ink-muted: #6E5649;
+      --ink-light: #F7EFE4;
+      --ink-light-muted: #CBB8A6;
+      --good: #216B46;
+      --good-bg: #E5F4EC;
+      --good-border: #388E61;
+      --bad: #9B2335;
+      --bad-bg: #FCE9EC;
+      --bad-border: #C43B52;
+      --burgundy-btn: #8C2332;
+      --burgundy-btn-hover: #701A27;
+      --gold-ring: #C88A2B;
+      --skipped-dot: #C9B7A2;
+      --hl-yellow: #FFF099;
+      --hl-pink: #FFD1DC;
+      --hl-mint: #C9F2D9;
+      --hl-blue: #CBE8FF;
+      --hl-lavender: #E4D4FF;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 12px 32px rgba(15, 7, 3, 0.28);
+      --shadow-soft: 0 4px 14px rgba(44, 26, 18, 0.08);
+      --left-ratio: 1fr;
+      --right-ratio: 1fr;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, #3E261A 0%, transparent 45%),
+        radial-gradient(circle at 90% 10%, #2F1C13 0%, transparent 40%),
+        var(--espresso-bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* App Container */
+    .app-shell {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 16px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #3D251B 0%, var(--cocoa-hero) 55%, #2A1911 100%);
+      border: 1px solid var(--cocoa-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--ink-light);
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 260px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F4D078;
+      background: rgba(200, 138, 43, 0.14);
+      border: 1px solid rgba(244, 208, 120, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(19px, 2.2vw, 25px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #FFF9EF;
+      line-height: 1.25;
+    }
+
+    .hero-meta {
+      font-size: 12.5px;
+      color: var(--ink-light-muted);
+      font-weight: 500;
+    }
+
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #22130C;
+      border: 1px solid var(--cocoa-border);
+      color: #FFF4DF;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .timer-pill.warning {
+      background: #5C1520;
+      border-color: #D94A60;
+      color: #FFE4E8;
+      animation: pulseWarn 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 74, 96, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(217, 74, 96, 0); }
+    }
+
+    .timer-toggle {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #FFF4DF;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      transition: background 0.15s;
+    }
+    .timer-toggle:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .hero-btn {
+      background: rgba(255, 248, 239, 0.08);
+      border: 1px solid var(--cocoa-border);
+      color: var(--ink-light);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .hero-btn:hover {
+      background: var(--coffee-mid);
+      border-color: var(--tan-strong);
+    }
+    .hero-btn.active {
+      background: rgba(200, 138, 43, 0.22);
+      border-color: #E2B35A;
+      color: #FFEBB8;
+    }
+
+    /* Control Bar */
+    .control-bar {
+      background: var(--cocoa-bar);
+      border: 1px solid var(--cocoa-border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .switch-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-switch {
+      display: inline-flex;
+      background: #1C100B;
+      border: 1px solid var(--cocoa-border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .pill-switch button {
+      background: transparent;
+      border: none;
+      color: var(--ink-light-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .pill-switch button.active {
+      background: var(--cream-card);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    .pill-switch button:hover:not(.active) {
+      color: var(--ink-light);
+    }
+
+    .student-inputs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .student-inputs input {
+      background: #21130D;
+      border: 1px solid var(--cocoa-border);
+      color: var(--ink-light);
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .student-inputs input::placeholder { color: #9E8878; }
+    .student-inputs input:focus { border-color: var(--gold-ring); }
+    .student-inputs input:disabled { opacity: 0.65; cursor: not-allowed; }
+    #stuName { width: 175px; }
+    #stuClass { width: 82px; }
+    #stuId { width: 112px; }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--coffee-mid);
+      color: #FFF9EF;
+      border-color: #825941;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--coffee-hover); }
+
+    .btn-good {
+      background: var(--good);
+      color: #FFF;
+      border-color: var(--good-border);
+    }
+    .btn-good:hover:not(:disabled) { background: #1B583A; }
+
+    .btn-burgundy {
+      background: var(--burgundy-btn);
+      color: #FFF6F7;
+      border-color: #A83244;
+    }
+    .btn-burgundy:hover:not(:disabled) { background: var(--burgundy-btn-hover); }
+
+    .btn-cream {
+      background: var(--cream-card);
+      color: var(--ink);
+      border-color: var(--tan-strong);
+    }
+    .btn-cream:hover:not(:disabled) { background: var(--cream-soft); }
+
+    .btn-ghost-dark {
+      background: transparent;
+      color: var(--ink-light);
+      border-color: var(--cocoa-border);
+    }
+    .btn-ghost-dark:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); }
+
+    /* Always-Visible Question Status Bar */
+    .status-bar {
+      background: var(--cream-card);
+      border: 1px solid var(--tan-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sec-tab {
+      background: var(--cream-panel);
+      border: 1px solid var(--tan-border);
+      color: var(--ink-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sec-tab:hover { background: var(--cream-soft); color: var(--ink); }
+    .sec-tab.active {
+      background: var(--coffee-mid);
+      color: #FFF9EF;
+      border-color: var(--coffee-mid);
+    }
+
+    .legend-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.skipped { background: var(--skipped-dot); }
+    .dot.answered { background: var(--coffee-mid); }
+    .dot.correct { background: var(--good); }
+    .dot.wrong { background: var(--bad); }
+
+    .pills-grid {
+      display: grid;
+      grid-template-columns: repeat(20, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .q-pill {
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--tan-strong);
+      background: var(--cream-panel);
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+    }
+    .q-pill:hover { transform: translateY(-1px); border-color: var(--coffee-mid); color: var(--ink); }
+    .q-pill.answered { background: var(--coffee-mid); color: #FFF9EF; border-color: var(--coffee-mid); }
+    .q-pill.correct { background: var(--good-bg); color: var(--good); border-color: var(--good-border); }
+    .q-pill.wrong { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
+    .q-pill.current {
+      box-shadow: 0 0 0 2.5px var(--gold-ring);
+      position: relative;
+      z-index: 2;
+    }
+    .q-pill.dimmed { opacity: 0.35; }
+
+    /* Wrong Review Banner */
+    .review-banner {
+      background: var(--bad-bg);
+      border: 1px solid var(--bad-border);
+      color: var(--bad);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    /* Hidden utility */
+    .hidden { display: none !important; }
+
+    /* Focus View Workspace */
+    .workspace.split {
+      display: grid;
+      grid-template-columns: minmax(260px, var(--left-ratio, 1fr)) 14px 48px minmax(260px, var(--right-ratio, 1fr));
+      gap: 8px;
+      align-items: start;
+    }
+
+    .workspace.single {
+      display: grid;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      grid-template-columns: minmax(0, 1fr) 54px;
+      gap: 10px;
+      align-items: start;
+    }
+    .workspace.single #passagePane,
+    .workspace.single #splitResizer {
+      display: none !important;
+    }
+    .workspace.single #questionPane {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .workspace.single .hl-toolbar-wrap {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .pane-card {
+      background: var(--cream-card);
+      border: 1px solid var(--tan-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    /* Passage Pane */
+    #passagePane {
+      display: flex;
+      flex-direction: column;
+      max-height: 68vh;
+    }
+
+    .pane-header {
+      background: var(--cream-panel);
+      border-bottom: 1px solid var(--tan-border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pane-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .rubric-box {
+      background: var(--cream-soft);
+      border-bottom: 1px solid var(--tan-border);
+      padding: 9px 18px;
+      font-size: 12.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .passage-body {
+      padding: 18px 22px 24px;
+      overflow-y: auto;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 15.5px;
+      line-height: 1.82;
+      color: var(--ink);
+    }
+    .passage-body p { margin-bottom: 13px; text-align: justify; }
+    .passage-body p:last-child { margin-bottom: 0; }
+    .para-tag {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--coffee-mid);
+      background: var(--cream-soft);
+      border: 1px solid var(--tan-strong);
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    .passage-body [data-blank] {
+      padding: 1px 4px;
+      border-radius: 4px;
+      transition: background 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .passage-body [data-blank].active-blank {
+      background: #F4D078;
+      color: #21130D;
+      box-shadow: 0 0 0 2px #C88A2B;
+    }
+
+    /* Split Resizer */
+    #splitResizer {
+      height: 100%;
+      min-height: 220px;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+      touch-action: none;
+    }
+    .resizer-grip {
+      width: 6px;
+      height: 54px;
+      border-radius: 999px;
+      background: rgba(247, 239, 228, 0.25);
+      border: 1px solid rgba(247, 239, 228, 0.3);
+      transition: background 0.15s;
+    }
+    #splitResizer:hover .resizer-grip,
+    #splitResizer.dragging .resizer-grip {
+      background: var(--gold-ring);
+      border-color: #FFE4A3;
+    }
+    .split-badge {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--cocoa-hero);
+      color: var(--ink-light);
+      border: 1px solid var(--cocoa-border);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+      z-index: 20;
+    }
+    #splitResizer.dragging .split-badge { opacity: 1; }
+
+    /* Vertical Highlighter & Vocab Pill Bar */
+    .hl-toolbar-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hl-pill-bar {
+      background: var(--cocoa-bar);
+      border: 1px solid var(--cocoa-border);
+      border-radius: 999px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow-card);
+    }
+    .hl-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink-light);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.15s;
+    }
+    .hl-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .hl-btn.active {
+      background: var(--gold-ring);
+      color: #21130D;
+      border-color: #FFE4A3;
+    }
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.active {
+      border-color: #FFF;
+      box-shadow: 0 0 0 2px var(--gold-ring);
+      transform: scale(1.1);
+    }
+    .hl-divider {
+      width: 22px;
+      height: 1px;
+      background: var(--cocoa-border);
+      margin: 2px 0;
+    }
+    .vocab-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--burgundy-btn);
+      color: #FFF;
+      font-size: 9.5px;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--cocoa-bar);
+    }
+
+    /* Highlighted spans */
+    mark.user-hl {
+      color: inherit;
+      padding: 0 1px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    mark.user-hl[data-color="yellow"] { background: var(--hl-yellow); }
+    mark.user-hl[data-color="pink"] { background: var(--hl-pink); }
+    mark.user-hl[data-color="mint"] { background: var(--hl-mint); }
+    mark.user-hl[data-color="blue"] { background: var(--hl-blue); }
+    mark.user-hl[data-color="lavender"] { background: var(--hl-lavender); }
+
+    body.eraser-on mark.user-hl:hover {
+      outline: 2px dashed var(--bad);
+      opacity: 0.75;
+    }
+
+    /* Question Pane */
+    .question-pane {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .q-badge {
+      background: var(--coffee-mid);
+      color: #FFF9EF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .q-sec-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .q-stem {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .arrangement-box {
+      background: var(--cream-panel);
+      border: 1px solid var(--tan-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 15px;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .arr-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .arr-letter {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      color: var(--coffee-mid);
+      min-width: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Options */
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .options-list.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--cream-panel);
+      border: 1.5px solid var(--tan-strong);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--cream-soft);
+      border-color: var(--coffee-mid);
+    }
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--cream-card);
+      border: 1.5px solid var(--tan-strong);
+      color: var(--coffee-mid);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .opt-btn.selected {
+      background: #EFE2D0;
+      border-color: var(--coffee-mid);
+      box-shadow: inset 0 0 0 1px var(--coffee-mid);
+    }
+    .opt-btn.selected .opt-key {
+      background: var(--coffee-mid);
+      border-color: var(--coffee-mid);
+      color: #FFF9EF;
+    }
+
+    .opt-btn.correct {
+      background: var(--good-bg);
+      border-color: var(--good-border);
+      color: #16482F;
+    }
+    .opt-btn.correct .opt-key {
+      background: var(--good);
+      border-color: var(--good);
+      color: #FFF;
+    }
+
+    .opt-btn.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: #6B1422;
+    }
+    .opt-btn.wrong .opt-key {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #FFF;
+    }
+
+    /* Structured Explanation Card */
+    .exp-card {
+      background: var(--cream-panel);
+      border: 1px solid var(--tan-strong);
+      border-left: 4px solid var(--good);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .exp-head {
+      font-weight: 700;
+      color: var(--good);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .exp-text { color: var(--ink); }
+
+    .trap-box {
+      background: var(--bad-bg);
+      border: 1px solid rgba(196, 59, 82, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      color: #7D1B2A;
+      font-size: 12.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+    .trap-badge {
+      background: var(--bad);
+      color: #FFF;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .note-block-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .note-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 4px 8px 4px 10px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+    .note-chip.colloc {
+      background: #EFE2CE;
+      border: 1px solid #D8C09E;
+      color: #3E271A;
+    }
+    .note-chip.vocab {
+      background: #FFFDF8;
+      border: 1px solid var(--tan-border);
+      color: var(--ink);
+    }
+    .chip-save-btn {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: none;
+      background: var(--coffee-mid);
+      color: #FFF9EF;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.12s, transform 0.12s;
+    }
+    .chip-save-btn:hover { background: var(--coffee-hover); transform: scale(1.1); }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--cocoa-bar);
+      border: 1px solid var(--cocoa-border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+    }
+    .bottom-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Full Paper View */
+    .paper-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 270px 48px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .paper-sheet {
+      background: #FFFDF9;
+      border: 1px solid var(--tan-strong);
+      border-radius: var(--radius-lg);
+      padding: 30px 34px;
+      box-shadow: var(--shadow-card);
+      color: var(--ink);
+    }
+
+    .paper-header {
+      border-bottom: 3px double var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .paper-header-top {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 12px;
+      text-align: center;
+      font-family: 'Lora', Georgia, serif;
+      margin-bottom: 12px;
+    }
+    .paper-header-top strong {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .paper-header-top span {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .paper-code-badge {
+      display: inline-block;
+      border: 1.5px solid var(--ink);
+      padding: 2px 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    .paper-student-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      background: var(--cream-panel);
+      border: 1px solid var(--tan-border);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .paper-section {
+      margin-bottom: 26px;
+      scroll-margin-top: 16px;
+    }
+    .paper-sec-rubric {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--tan-border);
+    }
+    .paper-passage {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 15px;
+      line-height: 1.78;
+      background: #FAF5EB;
+      border: 1px solid var(--tan-border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+    .paper-passage p { margin-bottom: 10px; text-align: justify; }
+    .paper-passage p:last-child { margin-bottom: 0; }
+
+    .paper-q {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      margin-bottom: 10px;
+      scroll-margin-top: 16px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .paper-q.active-q {
+      background: #FAF3E6;
+      border-color: var(--tan-strong);
+    }
+    .paper-q-stem {
+      font-size: 14.5px;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .paper-q-stem strong.qnum {
+      color: var(--coffee-mid);
+    }
+    .paper-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 10px;
+    }
+    .paper-opts.one-col {
+      grid-template-columns: 1fr;
+    }
+    .paper-opt {
+      text-align: left;
+      background: transparent;
+      border: 1px solid var(--tan-border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      color: var(--ink);
+      transition: all 0.12s;
+    }
+    .paper-opt:hover:not(:disabled) {
+      background: var(--cream-soft);
+      border-color: var(--coffee-mid);
+    }
+    .paper-opt.selected {
+      background: #EFE2D0;
+      border-color: var(--coffee-mid);
+      font-weight: 600;
+    }
+    .paper-opt.correct {
+      background: var(--good-bg);
+      border-color: var(--good-border);
+      color: #16482F;
+      font-weight: 600;
+    }
+    .paper-opt.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: #6B1422;
+      font-weight: 600;
+    }
+    .paper-end {
+      text-align: center;
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--tan-border);
+    }
+
+    /* Sticky OMR Bubble Answer Sheet */
+    .omr-panel {
+      position: sticky;
+      top: 14px;
+      background: var(--cream-card);
+      border: 1px solid var(--tan-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .omr-header {
+      background: var(--cocoa-hero);
+      color: var(--ink-light);
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .omr-body {
+      padding: 8px 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .omr-row {
+      display: grid;
+      grid-template-columns: 30px repeat(4, 1fr);
+      align-items: center;
+      gap: 4px;
+      padding: 3px 5px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .omr-row:hover { background: var(--cream-soft); }
+    .omr-row.active-q { background: #EFE2CE; }
+    .omr-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .omr-bubble {
+      width: 24px;
+      height: 24px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 1.5px solid var(--tan-strong);
+      background: #FFFDF8;
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s;
+    }
+    .omr-bubble:hover:not(:disabled) { border-color: var(--coffee-mid); }
+    .omr-bubble.selected { background: var(--coffee-mid); border-color: var(--coffee-mid); color: #FFF; }
+    .omr-bubble.correct { background: var(--good); border-color: var(--good); color: #FFF; }
+    .omr-bubble.wrong { background: var(--bad); border-color: var(--bad); color: #FFF; }
+    .omr-footer {
+      border-top: 1px solid var(--tan-border);
+      background: var(--cream-panel);
+      padding: 10px;
+    }
+    .omr-footer .btn {
+      width: 100%;
+      justify-content: center;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    /* Results Dashboard */
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .result-card {
+      background: var(--cream-card);
+      border: 1px solid var(--tan-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .result-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .result-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .donut-svg-box {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+    }
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .donut-score {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .donut-outof {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .breakdown-table th,
+    .breakdown-table td {
+      padding: 10px 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--tan-border);
+    }
+    .breakdown-table th:first-child,
+    .breakdown-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+    .breakdown-table th {
+      background: var(--cream-panel);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    /* Selection Floating Tooltip */
+    #selectionTooltip {
+      position: fixed;
+      z-index: 1200;
+      background: var(--cocoa-hero);
+      border: 1px solid var(--cocoa-border);
+      border-radius: 999px;
+      padding: 5px 8px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+      transform: translate(-50%, -100%);
+    }
+    #selectionTooltip.show { display: inline-flex; }
+    .sel-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+    }
+    .sel-save-btn {
+      background: var(--gold-ring);
+      color: #21130D;
+      border: none;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 10, 6, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1500;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--cream-card);
+      border: 1px solid var(--tan-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .modal-card.small { max-width: 440px; }
+
+    .modal-header {
+      background: var(--cocoa-hero);
+      color: var(--ink-light);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--ink-light);
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+    }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-footer {
+      background: var(--cream-panel);
+      border-top: 1px solid var(--tan-border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vocab-form {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+      background: var(--cream-panel);
+      border: 1px solid var(--tan-border);
+      padding: 12px;
+      border-radius: var(--radius-md);
+    }
+    .vocab-form input,
+    .vocab-form select {
+      background: #FFFDF8;
+      border: 1px solid var(--tan-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .vocab-form .full {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 8px;
+    }
+    .vocab-form .full input { flex: 1; }
+
+    .vocab-filter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .vocab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .vocab-item {
+      background: #FFFDF8;
+      border: 1px solid var(--tan-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .vocab-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .vocab-word {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .vocab-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--cream-soft);
+      color: var(--coffee-mid);
+      border: 1px solid var(--tan-strong);
+    }
+    .vocab-context {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .vocab-meaning-input {
+      width: 100%;
+      background: var(--cream-panel);
+      border: 1px solid var(--tan-border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--cocoa-hero);
+      color: #FFF9EF;
+      border: 1px solid var(--gold-ring);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 2000;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-light-muted);
+      padding: 8px 12px 2px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Print Area */
+    #printArea { display: none; }
+
+    /* Responsive */
+    @media (max-width: 1060px) {
+      .pills-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+      .paper-layout { grid-template-columns: minmax(0, 1fr); }
+      .omr-panel { position: static; max-height: none; }
+      .omr-body { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+      .results-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .workspace.split,
+      .workspace.single {
+        grid-template-columns: 1fr !important;
+      }
+      .workspace.single #questionPane,
+      .workspace.single .hl-toolbar-wrap {
+        grid-column: auto;
+        grid-row: auto;
+      }
+      #splitResizer { display: none !important; }
+      #passagePane { max-height: 44vh; }
+      .hl-toolbar-wrap { position: static; order: -1; }
+      .hl-pill-bar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 6px 12px;
+      }
+      .hl-divider { width: 1px; height: 20px; }
+      .paper-opts,
+      .options-list.two-col { grid-template-columns: 1fr; }
+      .paper-sheet { padding: 20px 18px; }
+      .omr-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .pills-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      .hero { padding: 14px 16px; }
+      .student-inputs input { width: 100% !important; }
+      .paper-header-top { grid-template-columns: 1fr; }
+      .omr-body { grid-template-columns: 1fr; }
+    }
+
+    /* A4 Printable PDF Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+      }
+      body {
+        background: #FFF !important;
+        color: #111 !important;
+      }
+      .app-shell,
+      .modal-backdrop,
+      #selectionTooltip,
+      #toast {
+        display: none !important;
+      }
+      #printArea {
+        display: block !important;
+        font-family: 'Lora', Georgia, serif;
+        color: #1A1A1A;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+      .pr-header {
+        border-bottom: 2px solid #222;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .pr-header h1 { font-size: 14pt; margin: 2px 0; }
+      .pr-meta { font-family: 'Inter', sans-serif; font-size: 9pt; color: #333; }
+      .pr-box {
+        border: 1px solid #999;
+        padding: 8px 10px;
+        margin-bottom: 12px;
+        background: #FAFAFA;
+        font-family: 'Inter', sans-serif;
+        font-size: 9pt;
+      }
+      .pr-key-grid {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 4px;
+        margin-bottom: 14px;
+        font-family: 'Inter', sans-serif;
+        font-size: 8.5pt;
+      }
+      .pr-key-cell {
+        border: 1px solid #BBB;
+        padding: 3px 5px;
+        text-align: center;
+      }
+      .pr-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: 'Inter', sans-serif;
+        font-size: 8.5pt;
+        margin-bottom: 12px;
+      }
+      .pr-table th, .pr-table td {
+        border: 1px solid #AAA;
+        padding: 4px 6px;
+        text-align: center;
+      }
+      .pr-table th:first-child, .pr-table td:first-child { text-align: left; }
+      .pr-passage {
+        border: 1px solid #CCC;
+        padding: 8px 10px;
+        margin: 8px 0 10px;
+        background: #FCFBF8;
+        font-size: 9.5pt;
+      }
+      .pr-q {
+        margin-bottom: 9px;
+        page-break-inside: avoid;
+      }
+      .pr-exp {
+        font-family: 'Inter', sans-serif;
+        font-size: 8.5pt;
+        color: #222;
+        background: #F4F4F4;
+        border-left: 3px solid #216B46;
+        padding: 4px 8px;
+        margin-top: 3px;
+      }
+      .pr-vocab-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+        font-family: 'Inter', sans-serif;
+        font-size: 8.5pt;
+      }
+      .pr-vocab-pill {
+        border: 1px solid #CBB8A6;
+        background: #F6EFE4;
+        color: #2C1A12;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-weight: 600;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .pr-vocab-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: 'Inter', sans-serif;
+        font-size: 9pt;
+        margin-top: 6px;
+      }
+      .pr-vocab-table thead {
+        display: table-header-group;
+      }
+      .pr-vocab-table tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .pr-vocab-table th {
+        background: #352118;
+        color: #FFF9EF;
+        border: 1px solid #352118;
+        padding: 7px 8px;
+        text-align: left;
+        font-size: 8.5pt;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .pr-vocab-table td {
+        border: 1px solid #D4BFA2;
+        padding: 7px 8px;
+        vertical-align: top;
+        color: #2C1A12;
+      }
+      .pr-vocab-table tbody tr:nth-child(even) td {
+        background: #FAF5EC;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .pr-vocab-word {
+        font-family: 'Lora', Georgia, serif;
+        font-weight: 700;
+        font-size: 10pt;
+        color: #21130D;
+      }
+      .pr-vocab-ctx {
+        font-family: 'Lora', Georgia, serif;
+        font-style: italic;
+        font-size: 8.2pt;
+        color: #5C463B;
+        margin-top: 2px;
+      }
+      .pr-vocab-cat {
+        display: inline-block;
+        border: 1px solid #CBB8A6;
+        background: #EFE5D5;
+        color: #352118;
+        font-size: 7.8pt;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 999px;
+        white-space: nowrap;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .pr-vocab-blank {
+        display: block;
+        border-bottom: 1px dotted #9E8878;
+        height: 15px;
+      }
+      .pr-footer {
+        margin-top: 14px;
+        padding-top: 8px;
+        border-top: 1px solid #CBB8A6;
+        font-family: 'Inter', sans-serif;
+        font-size: 8pt;
+        color: #6E5649;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Hero Banner -->
+    <header class="hero">
+      <div class="hero-left">
+        <span class="hero-badge">HO CHI MINH CITY DOET · BUI THI XUAN HIGH SCHOOL</span>
+        <h1 class="hero-title">GRADE 12 ENGLISH — FIRST SEMESTER FINAL EXAM</h1>
+        <div class="hero-meta">Academic Year 2026–2027 · Code 1287 · 40 Questions · Multiple Choice · Time: 60 min</div>
+      </div>
+      <div class="hero-controls">
+        <div id="timerPill" class="timer-pill hidden" title="Countdown timer (Test Mode)">
+          <span id="timerDisplay">60:00</span>
+          <button id="timerToggleBtn" class="timer-toggle" type="button" title="Pause/Resume timer">❚❚</button>
+        </div>
+        <button id="soundToggleBtn" class="hero-btn active" type="button" title="Toggle sound effects">Sound ON</button>
+        <button id="answerKeyPdfBtn" class="hero-btn" type="button" title="Print Answer Key PDF">Answer Key PDF</button>
+        <button id="fullscreenBtn" class="hero-btn" type="button" title="Toggle Full Screen">Full Screen</button>
+      </div>
+    </header>
+
+    <!-- Control Bar -->
+    <div class="control-bar">
+      <div class="switch-group">
+        <div class="pill-switch" role="group" aria-label="Exam mode switch">
+          <button id="modeTestBtn" type="button">Test Mode</button>
+          <button id="modePracticeBtn" class="active" type="button">Practice Mode</button>
+        </div>
+        <div class="pill-switch" role="group" aria-label="View switch">
+          <button id="viewFocusBtn" class="active" type="button">Focus View</button>
+          <button id="viewPaperBtn" type="button">Full Paper</button>
+        </div>
+      </div>
+
+      <div id="studentInputs" class="student-inputs hidden">
+        <input id="stuName" type="text" placeholder="Full name (optional)" autocomplete="name" />
+        <input id="stuClass" type="text" placeholder="Class" />
+        <input id="stuId" type="text" placeholder="Candidate ID" />
+      </div>
+
+      <div class="action-group">
+        <button id="submitTestBtn" class="btn btn-good hidden" type="button">Submit Test</button>
+        <button id="resultsSummaryBtn" class="btn btn-primary hidden" type="button">Results Summary</button>
+        <button id="exportPdfBtn" class="btn btn-cream hidden" type="button">Export PDF</button>
+        <button id="reviewWrongBtn" class="btn btn-burgundy hidden" type="button">Review Wrong (0)</button>
+        <button id="resetAllBtn" class="btn btn-burgundy" type="button">Reset All</button>
+      </div>
+    </div>
+
+    <!-- Always-Visible Question Status Bar -->
+    <section class="status-bar" aria-label="Question navigator">
+      <div class="status-top">
+        <div id="sectionTabs" class="section-tabs"></div>
+        <div id="legendStrip" class="legend-strip"></div>
+      </div>
+      <div id="pillsGrid" class="pills-grid"></div>
+    </section>
+
+    <!-- Wrong Review Banner -->
+    <div id="reviewBanner" class="review-banner hidden">
+      <span id="reviewBannerText">Wrong Review: 0 / 0</span>
+      <button id="exitReviewBtn" class="btn btn-cream" type="button">Exit Review</button>
+    </div>
+
+    <!-- Results Dashboard (shown after Test Mode submit) -->
+    <section id="resultsView" class="results-grid hidden" aria-label="Results Dashboard">
+      <div class="result-card">
+        <div class="result-title">Results · Bui Thi Xuan · Code 1287</div>
+        <div id="resultMetaText" class="result-sub">Time spent: 00:00 / 60:00</div>
+        <div class="donut-wrap">
+          <div class="donut-svg-box">
+            <svg width="132" height="132" viewBox="0 0 132 132" aria-label="Score ring">
+              <circle cx="66" cy="66" r="54" fill="none" stroke="#EFE5D5" stroke-width="14"></circle>
+              <circle id="donutArc" cx="66" cy="66" r="54" fill="none" stroke="#216B46" stroke-width="14"
+                stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="339.29"
+                transform="rotate(-90 66 66)"></circle>
+            </svg>
+            <div class="donut-center">
+              <span id="donutScore" class="donut-score">0.00</span>
+              <span class="donut-outof">/ 10.00</span>
+            </div>
+          </div>
+          <div id="resultStatsList" class="stat-list"></div>
+        </div>
+        <div class="result-actions">
+          <button id="resReviewWrongBtn" class="btn btn-burgundy" type="button">Review Wrong (0)</button>
+          <button id="resReviewAllBtn" class="btn btn-primary" type="button">Review All Explanations</button>
+          <button id="resExportPdfBtn" class="btn btn-cream" type="button">Export Submission PDF</button>
+          <button id="resResetBtn" class="btn btn-burgundy" type="button">Reset All</button>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-title" style="font-size:17px;">Breakdown by Section</div>
+        <div class="result-sub">Accuracy across all 6 parts of Exam Code 1287</div>
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>Section</th>
+              <th>Qs</th>
+              <th>Correct</th>
+              <th>Wrong</th>
+              <th>Skipped</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+          <tbody id="breakdownBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Focus View (1 Question Per Page) -->
+    <main id="focusView" class="workspace split">
+      <!-- Passage Pane -->
+      <section id="passagePane" class="pane-card" aria-label="Reading passage">
+        <div class="pane-header">
+          <div id="passageTitle" class="pane-title">Passage</div>
+          <span id="passageMeta" style="font-size:11.5px;color:var(--ink-muted);font-weight:600;">Scrollable</span>
+        </div>
+        <div id="passageRubric" class="rubric-box"></div>
+        <div id="passageBody" class="passage-body"></div>
+      </section>
+
+      <!-- Draggable Split Resizer -->
+      <div id="splitResizer" title="Drag to resize panes (double-click to reset 50/50)">
+        <div class="resizer-grip"></div>
+        <span id="splitBadge" class="split-badge">50% · 50%</span>
+      </div>
+
+      <!-- Sticky Slim Vertical Highlighter & Vocab Pill Bar -->
+      <div class="hl-toolbar-wrap">
+        <div class="hl-pill-bar" id="focusHlBar" aria-label="Highlighter and vocabulary tools"></div>
+      </div>
+
+      <!-- Question Pane -->
+      <section id="questionPane" class="pane-card question-pane" aria-label="Question card"></section>
+    </main>
+
+    <!-- Full Paper View (Authentic Printed Exam Sheet) -->
+    <main id="paperView" class="paper-layout hidden">
+      <article id="paperSheet" class="paper-sheet" aria-label="Full exam paper"></article>
+      <aside class="omr-panel" aria-label="OMR Bubble Answer Sheet">
+        <div class="omr-header">
+          <span>Answer Sheet (1–40)</span>
+          <span id="omrCount">0/40</span>
+        </div>
+        <div id="omrBody" class="omr-body"></div>
+        <div id="omrFooter" class="omr-footer hidden">
+          <button id="submitOmrBtn" class="btn btn-good" type="button">Submit Test</button>
+        </div>
+      </aside>
+      <div class="hl-toolbar-wrap">
+        <div class="hl-pill-bar" id="paperHlBar" aria-label="Highlighter and vocabulary tools"></div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Bar (Focus View) -->
+    <nav id="bottomNav" class="bottom-nav" aria-label="Question navigation">
+      <div class="bottom-nav-group">
+        <button id="prevBtn" class="btn btn-ghost-dark" type="button">← Previous</button>
+        <button id="showAnsBtn" class="btn btn-primary" type="button">Show Answer (Space)</button>
+        <button id="nextBtn" class="btn btn-ghost-dark" type="button">Next →</button>
+      </div>
+      <div class="bottom-nav-group">
+        <button id="submitBottomBtn" class="btn btn-good hidden" type="button">Submit Test</button>
+        <button id="openVocabBtn" class="btn btn-cream" type="button">Vocab Notebook (V)</button>
+      </div>
+    </nav>
+
+    <footer class="app-footer">
+      MS. UYEN · Grade 12 English · Bui Thi Xuan High School · Code 1287 · ← → Navigate · A–D Answer · H Highlight · V Vocab
+    </footer>
+  </div>
+
+  <!-- Non-intrusive Selection Tooltip -->
+  <div id="selectionTooltip" role="toolbar" aria-label="Quick highlight or save">
+    <span class="sel-dot" style="background:var(--hl-yellow);" data-hl="yellow" title="Highlight yellow"></span>
+    <span class="sel-dot" style="background:var(--hl-pink);" data-hl="pink" title="Highlight pink"></span>
+    <span class="sel-dot" style="background:var(--hl-mint);" data-hl="mint" title="Highlight mint"></span>
+    <span class="sel-dot" style="background:var(--hl-blue);" data-hl="blue" title="Highlight sky blue"></span>
+    <span class="sel-dot" style="background:var(--hl-lavender);" data-hl="lavender" title="Highlight lavender"></span>
+    <button id="selSaveBtn" class="sel-save-btn" type="button">Save</button>
+  </div>
+
+  <!-- Vocab Notebook Modal -->
+  <div id="vocabModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vocabModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div id="vocabModalTitle" class="modal-title">Vocabulary Notebook</div>
+        <button class="modal-close" type="button" data-close="vocabModal">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="vocabAddForm" class="vocab-form">
+          <input id="vWordInput" type="text" placeholder="English word or phrase *" required />
+          <select id="vCatInput">
+            <option value="Word">Word</option>
+            <option value="Collocation">Collocation</option>
+            <option value="Structure">Structure</option>
+            <option value="Phrasal Verb">Phrasal Verb</option>
+          </select>
+          <div class="full">
+            <input id="vMeaningInput" type="text" placeholder="Vietnamese meaning / example note..." />
+            <button class="btn btn-primary" type="submit">+ Save</button>
+          </div>
+        </form>
+        <div id="vocabFilterTabs" class="vocab-filter-tabs"></div>
+        <div id="vocabList" class="vocab-list"></div>
+      </div>
+      <div class="modal-footer">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="vCopyAllBtn" class="btn btn-cream" type="button">Copy All</button>
+          <button id="vExportTxtBtn" class="btn btn-cream" type="button">Export TXT</button>
+          <button id="vExportCsvBtn" class="btn btn-cream" type="button">Export CSV</button>
+          <button id="vExportPdfBtn" class="btn btn-primary" type="button">Export PDF</button>
+        </div>
+        <button id="vClearAllBtn" class="btn btn-burgundy" type="button">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm / Alert Modal -->
+  <div id="dialogModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="modal-card small">
+      <div class="modal-header">
+        <div id="dialogTitle" class="modal-title">Notice</div>
+        <button class="modal-close" type="button" data-close="dialogModal">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="dialogMessage" style="font-size:14px;line-height:1.5;color:var(--ink);"></p>
+      </div>
+      <div class="modal-footer" style="justify-content:flex-end;">
+        <button id="dialogCancelBtn" class="btn btn-cream" type="button">Cancel</button>
+        <button id="dialogOkBtn" class="btn btn-primary" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Printable A4 Report Area -->
+  <div id="printArea"></div>
+
+  <script>
+    (() => {
+      const VOCAB_STORAGE_KEY = 'eng12_btx_1287_vocab_v1';
+      const SPLIT_STORAGE_KEY = 'eng12_btx_1287_split_ratio_v1';
+      const TOTAL_SECONDS = 60 * 60;
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      const HL_COLORS = [
+        { key: 'yellow', label: 'Yellow', hex: '#FFF099' },
+        { key: 'pink', label: 'Pink', hex: '#FFD1DC' },
+        { key: 'mint', label: 'Mint', hex: '#C9F2D9' },
+        { key: 'blue', label: 'Sky Blue', hex: '#CBE8FF' },
+        { key: 'lavender', label: 'Lavender', hex: '#E4D4FF' }
+      ];
+
+      const SECTIONS = [
+        { key: "Advertisement", label: "Advertisement (1–6)", full: "Advertisement (Q1–6)", rubric: "Read the following advertisement and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6." },
+        { key: "Leaflet", label: "Leaflet (7–12)", full: "Leaflet (Q7–12)", rubric: "Read the following leaflet and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12." },
+        { key: "Arrangement", label: "Arrangement (13–17)", full: "Arrangement (Q13–17)", rubric: "Mark the letter A, B, C, or D on your answer sheet to indicate the correct arrangement of the sentences to make a meaningful paragraph/letter/conversation in each of the following questions from 13 to 17." },
+        { key: "Cloze", label: "Cloze (18–22)", full: "Cloze Passage (Q18–22)", rubric: "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 18 to 22." },
+        { key: "Reading 1", label: "Reading 1 (23–30)", full: "Reading Passage 1 (Q23–30)", rubric: "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 23 to 30." },
+        { key: "Reading 2", label: "Reading 2 (31–40)", full: "Reading Passage 2 (Q31–40)", rubric: "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 40." }
+      ];
+
+      const PASSAGES = {
+        p1: {
+          title: "Advertisement (Questions 1–6)",
+          html: `<p style="text-align:center;"><strong>FLOW &amp; FIELD CITY WEEKEND</strong></p>
+<p><strong>Smarter Movement:</strong> When urbanisation brings convenience but also smog, expensive flats, and traffic congestion, choose a better Saturday. Flow &amp; Field City Weekend welcomes residents <span data-blank="1"><strong>(1)</strong> _____</span> by rising rents and overcrowded roads to explore a cleaner way through the city. At the main gate, try our <span data-blank="2"><strong>(2)</strong> _____</span>, where tram displays, shaded footpaths, bike lockers, and reliable shuttle updates come together.</p>
+<p><strong>Heritage, Not Hype:</strong> Follow the river walk past colonial buildings and craft stalls from nearby villages. Each display is designed to <span data-blank="3"><strong>(3)</strong> _____</span> a balance between modern infrastructure and rural identity, so visitors can enjoy progress without losing memory.</p>
+<p><strong>Try It Tonight:</strong> Before heading home, consider <span data-blank="4"><strong>(4)</strong> _____</span> your usual motorbike trip with a low-emission route suggested by the GreenLink app. It offers a practical response <span data-blank="5"><strong>(5)</strong> _____</span> crowding, pollution, and the shortage of safe public spaces. Come before sunset and discover how a rapidly urbanised neighbourhood can become genuinely <span data-blank="6"><strong>(6)</strong> _____</span>.</p>`
+        },
+        p2: {
+          title: "Leaflet (Questions 7–12)",
+          html: `<p style="text-align:center;"><strong>INNER-CITY PRESSURE: MORE PEOPLE, SAME LAND</strong></p>
+<p><strong>What is the problem?</strong></p>
+<p>• Urbanisation is bringing more residents into the city centre.</p>
+<p>• Several blocks are being discussed: one block has new flats; <span data-blank="7"><strong>(7)</strong> _____</span> are already overcrowded.</p>
+<p>• The population keeps rising, but the old city cannot <span data-blank="8"><strong>(8)</strong> _____</span> more residents without better infrastructure.</p>
+<p><strong>What are the results?</strong></p>
+<p>• Residents are demanding an end to <span data-blank="9"><strong>(9)</strong> _____</span> more noise, traffic congestion or unsafe parking near their homes.</p>
+<p>• <span data-blank="10"><strong>(10)</strong> _____</span> the shortage of land, some families share rooms above shops or move far from work.</p>
+<p>• Young workers cannot afford expensive flats, so affordable housing becomes a serious <span data-blank="11"><strong>(11)</strong> _____</span>.</p>
+<p><strong>Join our ward talk</strong></p>
+<p>• Suggest better infrastructure, more public space and fairer residential plans.</p>
+<p>• Help make the inner city a safer, cleaner and more <span data-blank="12"><strong>(12)</strong> _____</span> place for everyone.</p>`
+        },
+        p3: {
+          title: "Cloze Passage (Questions 18–22)",
+          html: `<p>Getting experience while at university is important for applying for jobs. <span data-blank="18"><strong>(18)</strong> _____</span>, you should start early. One way to gain experience is through internships. Although internships can be competitive, <span data-blank="19"><strong>(19)</strong> _____</span>. Another option is volunteering. Volunteering not only helps others but also allows you to learn new things. By working with different organizations, you can discover what you enjoy. Joining clubs and societies is also beneficial. It is in these groups that you can take on leadership roles. Leading a project or event looks great on your resume and teaches you teamwork and organization.</p>
+<p>For those who want more hands-on experience, part-time jobs are a good choice. Even if the job is not related to your field, you will still develop useful skills like customer service and time management. Some universities offer work-study programs. These programs let you work on campus while studying. <span data-blank="20"><strong>(20)</strong> _____</span>, but it also helps with expenses. The more experience you gain, <span data-blank="21"><strong>(21)</strong> _____</span>. Networking is crucial too. Attend career fairs and talk to professionals in your field. Sometimes, <span data-blank="22"><strong>(22)</strong> _____</span>. Even if it seems daunting, remember that everyone started somewhere. By gaining experience during university, you will be better prepared for your future career.</p>`
+        },
+        p4: {
+          title: "Reading Passage 1 (Questions 23–30)",
+          html: `<p><span class="para-tag">Paragraph 1</span>Generative artificial intelligence is changing work not only by creating new tools but by altering what employees are expected to do with them. The World Economic Forum notes that the <strong>boundary</strong> of a "tech job" is becoming less clear because most roles now require some degree of technological literacy. In one survey across four European countries, 86% of employers expected their organisations to be driven by AI by 2028, while 80% of employees planned to use generative AI tools within five years. The challenge, therefore, is not simply learning one system, but staying ready to learn as systems change.</p>
+<p><span class="para-tag">Paragraph 2</span>This matters because AI is more likely to reshape tasks than simply replace whole occupations. Routine activities can be automated, allowing workers to spend more time on work involving judgement, creativity and problem-solving. Human abilities such as communication, attention to detail and leadership remain valuable because they <strong>complement</strong> what AI does well. Employers therefore have reason to look beyond narrow technical expertise and consider whether people can transfer their skills to unfamiliar situations.</p>
+<p><span class="para-tag">Paragraph 3</span>Reskilling, however, works best when <strong>it</strong> is built into the workplace rather than left entirely to individual effort. Employers can identify future skill needs and offer training connected to clear career pathways. Digital credentials can help record progress, while flexible options such as certifications and on-the-job learning make participation easier. Educators also have a role in combining technical knowledge with human skills in their programmes. Workers, meanwhile, must be willing to keep learning throughout their careers. <u>Such cooperation can turn technological change from a threat into a route towards greater mobility.</u></p>
+<p><span class="para-tag">Paragraph 4</span>The wider lesson is that a future-ready workforce depends on both technology and people. Surveys suggest that many workers prefer learning through their employers, which gives businesses a strong reason to invest in development. However, training is useful only if employees can see where it may lead. As AI continues to evolve, career resilience will depend less on mastering a fixed set of tools than on building the habit of reskilling, applying transferable skills and moving towards new forms of work.</p>`
+        },
+        p5: {
+          title: "Reading Passage 2 (Questions 31–40)",
+          html: `<p><span class="para-tag">Paragraph 1</span>China is planning to expand high school and university places while reducing class sizes in kindergartens and schools for younger students, as changing demographics fuelled by falling birth rates drive a shift in resources. The education system faces a <strong>dual</strong> challenge: fewer young children are starting school even as larger cohorts of students enter senior high school and university, Huang Weiru, deputy director of the social development department at the National Development and Reform Commission said. The assessment comes as China frames education reform as part of a broader push to support high-quality economic growth with a shrinking population.</p>
+<p><span class="para-tag">Paragraph 2</span>Beijing has placed increasing emphasis on scientific literacy, cultural attainment and vocational skills amid a global race for top-tier talent. Authorities plan to create more high-school places by building new facilities, renovating existing facilities and making better use of available <strong>ones</strong>, Huang said, adding that university enrolments would also be <strong>expanded</strong>, especially at top universities. China has seen a growing number of billionaire-backed, research-focused universities in recent years amid a stronger emphasis on scientific and technological innovation.</p>
+<p><span class="para-tag">Paragraph 3</span>For schools serving younger students, the challenge is the reverse: how to make use of excess resources as student numbers drop. Between 2021 and 2025, enrolment in kindergartens, primary schools and junior high schools fell by nearly 17 million students. <u>Authorities would encourage smaller class sizes and convert unused buildings into spaces for labour education, arts and other activities, aiming to improve quality rather than simply cut resources.</u></p>`
+        }
+      };
+
+      const QUESTIONS = [
+        { id: 1, section: "Advertisement", pid: "p1", ans: 0, stem: "Choose the option that best fits blank <strong>(1)</strong>.", opts: ["affected", "who affect", "affecting", "which affected"], exp: "Rút gọn mệnh đề quan hệ thể bị động (who are affected by → affected).", trap: "Dễ nhầm chọn affecting (chủ động) nếu quên giới từ by phía sau.", colloc: [["be affected by sth", "bị ảnh hưởng bởi"], ["traffic congestion", "tắc nghẽn giao thông"]], vocab: [["urbanisation (n)", "đô thị hóa"], ["smog (n)", "khói bụi ô nhiễm"], ["overcrowded (adj)", "đông đúc quá mức"]] },
+        { id: 2, section: "Advertisement", pid: "p1", ans: 3, stem: "Choose the option that best fits blank <strong>(2)</strong>.", opts: ["multimodal hub transit", "transit multimodal hub", "transit hub multimodal", "multimodal transit hub"], exp: "Trật tự cụm danh từ: adj (multimodal) + N bổ nghĩa (transit) + N chính (hub).", colloc: [["multimodal transit hub", "trung tâm trung chuyển đa phương thức"], ["shaded footpaths", "lối đi bộ rợp bóng"]], vocab: [["multimodal (adj)", "đa phương thức"], ["transit (n)", "trung chuyển"], ["shuttle (n)", "xe đưa đón trung chuyển"]] },
+        { id: 3, section: "Advertisement", pid: "p1", ans: 3, stem: "Choose the option that best fits blank <strong>(3)</strong>.", opts: ["set", "draw", "put", "strike"], exp: "Collocation cố định: strike a balance between A and B (cân bằng giữa A và B).", colloc: [["strike a balance between A and B", "tìm sự cân bằng giữa A và B"], ["modern infrastructure", "hạ tầng hiện đại"], ["rural identity", "bản sắc nông thôn"]], vocab: [["colonial (adj)", "thuộc địa"], ["craft stall (n)", "quầy hàng thủ công"], ["heritage (n)", "di sản"]] },
+        { id: 4, section: "Advertisement", pid: "p1", ans: 0, stem: "Choose the option that best fits blank <strong>(4)</strong>.", opts: ["replacing", "replace", "to replace", "to replacing"], exp: "Cấu trúc consider + V-ing (cân nhắc làm gì).", trap: "Tránh chọn to replace do thói quen với want/plan + to V.", colloc: [["consider doing sth", "cân nhắc làm gì"], ["replace A with B", "thay thế A bằng B"], ["low-emission route", "lộ trình phát thải thấp"]], vocab: [["emission (n)", "khí thải"], ["low-emission (adj)", "phát thải thấp"], ["route (n)", "tuyến đường"]] },
+        { id: 5, section: "Advertisement", pid: "p1", ans: 0, stem: "Choose the option that best fits blank <strong>(5)</strong>.", opts: ["to", "against", "for", "with"], exp: "Collocation cố định: a response to sth (giải pháp/phản ứng đối với vấn đề gì).", trap: "Hay dịch 'chống lại ô nhiễm' rồi chọn nhầm against.", colloc: [["a response to sth", "giải pháp/phản ứng đối với"], ["a shortage of sth", "sự thiếu hụt"]], vocab: [["practical (adj)", "thiết thực"], ["shortage (n)", "sự thiếu hụt"], ["crowding (n)", "sự chen chúc"]] },
+        { id: 6, section: "Advertisement", pid: "p1", ans: 2, stem: "Choose the option that best fits blank <strong>(6)</strong>.", opts: ["live", "liveliness", "liveable", "living"], exp: "Sau become + adv (genuinely) cần tính từ liveable (đáng sống).", trap: "liveliness là danh từ (sự sôi động); living nghĩa là còn sống/đang sống.", colloc: [["genuinely liveable", "thực sự đáng sống"], ["rapidly urbanised neighbourhood", "khu dân cư đô thị hóa nhanh"]], vocab: [["genuinely (adv)", "một cách thực sự"], ["liveable (adj)", "đáng sống"], ["liveliness (n)", "sự sôi động"]] },
+        { id: 7, section: "Leaflet", pid: "p2", ans: 0, stem: "Choose the option that best fits blank <strong>(7)</strong>.", opts: ["the others", "another", "others", "the other"], exp: "Nhóm xác định (Several blocks), tách 1 khu (one block) → các khu còn lại số nhiều đi với are dùng the others.", trap: "Dễ nhầm others (không xác định) hoặc the other (số ít).", colloc: [["one ...; the others ...", "một cái..., những cái còn lại..."]], vocab: [["block (n)", "khu nhà/dãy phố"], ["inner-city (adj)", "nội thành"], ["overcrowded (adj)", "quá tải dân số"]] },
+        { id: 8, section: "Leaflet", pid: "p2", ans: 0, stem: "Choose the option that best fits blank <strong>(8)</strong>.", opts: ["accommodate", "expose", "modernise", "urbanise"], exp: "accommodate (v): chứa được, đáp ứng chỗ ở cho thêm cư dân.", colloc: [["accommodate more residents", "đáp ứng chỗ ở cho thêm cư dân"], ["keep rising", "tiếp tục tăng"]], vocab: [["accommodate (v)", "chứa/đáp ứng chỗ ở"], ["expose (v)", "phơi bày"], ["modernise (v)", "hiện đại hóa"]] },
+        { id: 9, section: "Leaflet", pid: "p2", ans: 0, stem: "Choose the option that best fits blank <strong>(9)</strong>.", opts: ["any", "many", "no", "much"], exp: "Cụm an end to mang sắc thái phủ định → đi với any more + N.", trap: "Tránh chọn no vì gây phủ định kép (an end to no more).", colloc: [["demand an end to any more sth", "đòi chấm dứt thêm bất kỳ... nào nữa"]], vocab: [["demand (v)", "yêu cầu, đòi hỏi"], ["unsafe parking (n)", "đỗ xe không an toàn"]] },
+        { id: 10, section: "Leaflet", pid: "p2", ans: 2, stem: "Choose the option that best fits blank <strong>(10)</strong>.", opts: ["Apart from", "Unlike", "Due to", "Thanks to"], exp: "Chỉ nguyên nhân gây kết quả tiêu cực (thiếu đất) → dùng Due to + N.", trap: "Không dùng Thanks to (nhờ vào — dùng cho kết quả tích cực).", colloc: [["due to the shortage of sth", "do sự thiếu hụt cái gì"], ["share rooms", "ở ghép"]], vocab: [["apart from (prep)", "ngoại trừ/bên cạnh"], ["unlike (prep)", "không giống như"]] },
+        { id: 11, section: "Leaflet", pid: "p2", ans: 0, stem: "Choose the option that best fits blank <strong>(11)</strong>.", opts: ["concern", "coast", "exhibition", "apology"], exp: "Collocation cố định: a serious concern (một mối lo ngại nghiêm trọng).", colloc: [["a serious concern", "mối lo ngại nghiêm trọng"], ["affordable housing", "nhà ở giá phải chăng"], ["cannot afford sth", "không đủ tiền chi trả"]], vocab: [["affordable (adj)", "giá phải chăng"], ["exhibition (n)", "triển lãm"], ["apology (n)", "lời xin lỗi"]] },
+        { id: 12, section: "Leaflet", pid: "p2", ans: 1, stem: "Choose the option that best fits blank <strong>(12)</strong>.", opts: ["crowded", "comfortable", "agricultural", "colonial"], exp: "Cấu trúc song song tích cực với safer, cleaner → comfortable.", colloc: [["residential plans", "kế hoạch khu dân cư"], ["public space", "không gian công cộng"]], vocab: [["ward (n)", "phường"], ["residential (adj)", "thuộc khu dân cư"], ["agricultural (adj)", "thuộc nông nghiệp"]] },
+        { id: 13, section: "Arrangement", pid: null, ans: 3, stem: "Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful conversation:", items: [["a.", "<strong>Sarah:</strong> I want to go there too!"], ["b.", "<strong>John:</strong> I visited Mexico, and it was amazing!"], ["c.", "<strong>Sarah:</strong> Why do you enjoy traveling to different countries?"], ["d.", "<strong>John:</strong> I love meeting new people and learning about their customs."], ["e.", "<strong>Sarah:</strong> That's great! What country did you visit last?"]], opts: ["a-c-b-e-d", "c-b-d-e-a", "d-a-b-c-e", "c-d-e-b-a"], exp: "c (hỏi lý do thích du lịch) → d (đáp: gặp người mới, học phong tục) → e (khen và hỏi nước đi gần nhất) → b (đáp: Mexico) → a (muốn đến đó).", colloc: [["learn about customs", "tìm hiểu phong tục"]], vocab: [["custom (n)", "phong tục tập quán"]] },
+        { id: 14, section: "Arrangement", pid: null, ans: 1, stem: "Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful paragraph:", items: [["a.", "In one commercial district, a quiet block near the station was changed into small rental homes with a shared laundry room and bike storage."], ["b.", "Such projects can reduce housing shortages, yet they need clear space standards so urban living does not become uncomfortable."], ["c.", "As city centres become more expensive, many councils are asking whether empty offices should be turned into flats."], ["d.", "This brought life back to cafés after dark, but some families complained that the rooms were too small for children."], ["e.", "The idea is attractive because office workers often stay at home, while young residents still struggle to find affordable housing."]], opts: ["c-a-e-d-b", "c-e-a-d-b", "e-c-a-d-b", "c-e-d-a-b"], exp: "c (nêu ý tưởng chuyển văn phòng thành căn hộ) → e (The idea nối tiếp c) → a (ví dụ thực tế) → d (This chỉ kết quả từ a) → b (Such projects kết luận).", colloc: [["turn A into B", "chuyển A thành B"], ["struggle to find sth", "chật vật tìm kiếm"], ["bring life back to", "thổi sức sống trở lại"]], vocab: [["council (n)", "hội đồng thành phố"], ["commercial district (n)", "khu thương mại"], ["space standards (n)", "tiêu chuẩn không gian"]] },
+        { id: 15, section: "Arrangement", pid: null, ans: 2, stem: "Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful paragraph:", items: [["a.", "However, careless tourism can also bring harm to the environment and negatively affect local traditions."], ["b.", "For example, travelling to lesser-known destinations helps reduce pressure on famous tourist spots."], ["c.", "Tourism can be a powerful tool to support local economies and preserve cultural heritage."], ["d.", "There are many ways we can travel more responsibly and still enjoy our experiences."], ["e.", "In conclusion, being aware of our choices as travellers can lead to more meaningful and positive holidays."], ["f.", "That's why we should think about how our travels impact the places we visit."]], opts: ["c-d-f-b-a-e", "a-c-f-b-d-e", "c-a-f-d-b-e", "f-a-d-b-c-e"], exp: "c (mặt tích cực) → a (However: mặt trái) → f (That's why: cần suy nghĩ tác động) → d (cách du lịch trách nhiệm) → b (For example minh họa d) → e (In conclusion kết bài).", colloc: [["preserve cultural heritage", "bảo tồn di sản văn hóa"], ["bring harm to", "gây hại cho"], ["reduce pressure on", "giảm áp lực lên"], ["be aware of", "ý thức về"]], vocab: [["lesser-known (adj)", "ít được biết đến"], ["destination (n)", "điểm đến"], ["careless (adj)", "bất cẩn/thiếu trách nhiệm"]] },
+        { id: 16, section: "Arrangement", pid: null, ans: 2, stem: "Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful paragraph:", items: [["a.", "For example, behaviors that are acceptable in one culture, such as direct eye contact, may be considered impolite in another."], ["b.", "At first, people may feel excited about exploring a new culture, but this initial enthusiasm often fades as they begin to notice differences in language, customs, and social norms."], ["c.", "Culture shock, which occurs when individuals struggle to adapt to a foreign culture, is a common experience for travelers and expatriates."], ["d.", "This period of adjustment can be challenging, but it ultimately helps individuals develop a deeper understanding of and respect for cultural diversity."], ["e.", "Such differences can lead to feelings of frustration, confusion, or even isolation for newcomers."]], opts: ["c-a-e-b-d", "c-b-a-e-d", "c-b-e-a-d", "c-e-a-b-d"], exp: "c (định nghĩa sốc văn hóa) → b (giai đoạn đầu rồi nhận ra differences) → e (Such differences nối thẳng b) → a (For example: ví dụ về sự khác biệt) → d (This period of adjustment kết luận).", trap: "Dễ đặt a ngay sau b, nhưng e có Such differences phải nối ngay sau differences cuối câu b.", colloc: [["adapt to a foreign culture", "thích nghi văn hóa mới"], ["direct eye contact", "giao tiếp ánh mắt trực tiếp"], ["cultural diversity", "đa dạng văn hóa"]], vocab: [["expatriate (n)", "người sống/làm việc ở nước ngoài"], ["initial enthusiasm (n)", "hào hứng ban đầu"], ["social norm (n)", "chuẩn mực xã hội"], ["frustration (n)", "sự bực bội"], ["isolation (n)", "sự cô lập"]] },
+        { id: 17, section: "Arrangement", pid: null, ans: 3, stem: "Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful conversation:", items: [["a.", "<strong>Sam:</strong> Mostly deliveries; the bakery says flour trucks now block the next street at 6 a.m."], ["b.", "<strong>Nora:</strong> The city could add two loading bays and keep the bus lane clear during rush hour."], ["c.", "<strong>Sam:</strong> That seems more balanced than removing the lane, because buses finally arrive reliably."], ["d.", "<strong>Sam:</strong> The new bus-only road has cut my commute, but the shop owners nearby look angry."], ["e.", "<strong>Nora:</strong> Are they worried about losing customers, or about delivery vans having no place to stop?"]], opts: ["a-e-d-b-c", "d-b-a-e-c", "c-e-a-b-d", "d-e-a-b-c"], exp: "d (nêu vấn đề chủ tiệm tức giận) → e (hỏi nguyên nhân) → a (đáp: chủ yếu do xe giao hàng) → b (đề xuất thêm bãi bốc dỡ) → c (đồng tình giải pháp cân bằng).", colloc: [["cut one's commute", "rút ngắn thời gian đi lại"], ["during rush hour", "trong giờ cao điểm"], ["loading bay", "bãi bốc dỡ hàng"]], vocab: [["commute (n)", "chặng đường đi làm"], ["loading bay (n)", "vịnh đỗ xe bốc dỡ hàng"], ["reliably (adv)", "đáng tin cậy"]] },
+        { id: 18, section: "Cloze", pid: "p3", ans: 2, stem: "Choose the option that best fits blank <strong>(18)</strong>.", opts: ["To want to stand out", "In case you want to stand out", "If you want to stand out", "Were you to stand out"], exp: "Câu điều kiện loại 1 diễn tả lời khuyên: If + S + V(hiện tại), S + should + V.", trap: "In case (phòng khi) và đảo ngữ loại 2 Were you to không khớp mệnh đề should start.", colloc: [["stand out", "nổi bật"], ["gain experience", "tích lũy kinh nghiệm"], ["apply for jobs", "ứng tuyển việc làm"]], vocab: [["internship (n)", "kỳ thực tập"], ["competitive (adj)", "có tính cạnh tranh"], ["resume (n)", "CV/sơ yếu lý lịch"]] },
+        { id: 19, section: "Cloze", pid: "p3", ans: 0, stem: "Choose the option that best fits blank <strong>(19)</strong>.", opts: ["they offer valuable skills and connections", "but you are offered valuable skills and connections", "you offer them valuable skills and connections", "offering valuable skills and connection"], exp: "Đã có Although ở đầu câu nên không dùng but (loại B); cần đủ S + V (loại D); they = internships mang lại kỹ năng (loại C ngược nghĩa).", trap: "Dễ dịch 'Mặc dù... nhưng...' rồi chọn nhầm đáp án có but.", colloc: [["valuable skills and connections", "kỹ năng và mối quan hệ giá trị"], ["take on leadership roles", "đảm nhận vai trò lãnh đạo"]], vocab: [["society (n)", "hội/CLB sinh viên"], ["beneficial (adj)", "có ích/hữu lợi"]] },
+        { id: 20, section: "Cloze", pid: "p3", ans: 2, stem: "Choose the option that best fits blank <strong>(20)</strong>.", opts: ["This does not give you the experience", "Not only you are given the experience", "Not only does this give you experience", "Not until are you given the experience"], exp: "Đảo ngữ với Not only + trợ động từ + S + V, but ... also ... (không những... mà còn...).", trap: "Loại B vì quên đảo ngữ sau Not only.", colloc: [["Not only ..., but ... also ...", "không những... mà còn..."], ["hands-on experience", "kinh nghiệm thực tiễn"], ["help with expenses", "giúp trang trải chi phí"]], vocab: [["work-study program (n)", "chương trình vừa học vừa làm"], ["on campus", "trong khuôn viên trường"], ["expense (n)", "chi phí"]] },
+        { id: 21, section: "Cloze", pid: "p3", ans: 0, stem: "Choose the option that best fits blank <strong>(21)</strong>.", opts: ["the more confident you will become", "you will gain more confident", "the more you will gain confidence", "you will become more confident"], exp: "So sánh kép: The + so sánh hơn + S + V, the + so sánh hơn + S + V.", trap: "confident (adj) đi với become, không đi với gain (cần danh từ confidence).", colloc: [["the more ..., the more ...", "càng..., càng..."], ["gain confidence", "có thêm sự tự tin"]], vocab: [["time management (n)", "quản lý thời gian"], ["career fair (n)", "ngày hội việc làm"]] },
+        { id: 22, section: "Cloze", pid: "p3", ans: 1, stem: "Choose the option that best fits blank <strong>(22)</strong>.", opts: ["it's who you know matters most", "it's who you know that matters most", "you know who matters most", "who knows matters you most"], exp: "Câu chẻ nhấn mạnh (Cleft sentence): It is + [thành phần nhấn mạnh] + that + V.", trap: "Loại A vì thiếu đại từ that.", colloc: [["matter most", "quan trọng nhất"], ["It is ... that ...", "chính... mới là..."]], vocab: [["networking (n)", "kết nối mạng lưới quan hệ"], ["crucial (adj)", "thiết yếu"], ["daunting (adj)", "khiến nản lòng/khó nhằn"]] },
+        { id: 23, section: "Reading 1", pid: "p4", ans: 0, stem: "According to paragraph 1, why is learning one technological system unlikely to be sufficient for future workers?", opts: ["The technologies used at work are likely to continue changing over time.", "Employees are expected to use the same AI tools across different industries.", "Most occupations are gradually being converted into specialist technology jobs.", "Employers increasingly expect workers to develop technology without assistance."], exp: "Đoạn 1: 'The challenge, therefore, is not simply learning one system, but staying ready to learn as systems change.'", colloc: [["technological literacy", "năng lực/hiểu biết công nghệ"], ["stay ready to learn", "sẵn sàng học hỏi"]], vocab: [["generative AI (n)", "AI tạo sinh"], ["alter (v)", "làm thay đổi"], ["literacy (n)", "sự hiểu biết/thông thạo"]] },
+        { id: 24, section: "Reading 1", pid: "p4", ans: 0, stem: "The word <strong>boundary</strong> in paragraph 1 is <strong>OPPOSITE</strong> in meaning to ______.", opts: ["openness", "limitation", "distinction", "separation"], exp: "boundary (ranh giới, giới hạn) >< openness (sự rộng mở, không ranh giới).", trap: "Đề hỏi OPPOSITE (trái nghĩa); B, C, D đều gần nghĩa với boundary.", colloc: [["the boundary of sth", "ranh giới của"], ["become less clear", "trở nên mờ nhạt hơn"]], vocab: [["boundary (n)", "ranh giới"], ["openness (n)", "sự rộng mở"], ["distinction (n)", "sự phân biệt"], ["separation (n)", "sự tách biệt"]] },
+        { id: 25, section: "Reading 1", pid: "p4", ans: 3, stem: "The word <strong>complement</strong> in paragraph 2 is <strong>CLOSEST</strong> in meaning to ______.", opts: ["evaluate critically", "ignore intentionally", "replace completely", "work harmoniously"], exp: "complement (bổ trợ, kết hợp hài hòa) ≈ work harmoniously (phối hợp nhịp nhàng).", trap: "Dễ nhầm complement (bổ sung) với compliment (khen ngợi).", colloc: [["attention to detail", "sự tỉ mỉ/chú ý chi tiết"], ["transfer skills to", "chuyển giao kỹ năng sang"]], vocab: [["complement (v)", "bổ trợ"], ["reshape (v)", "định hình lại"], ["automate (v)", "tự động hóa"], ["judgement (n)", "khả năng phán đoán"]] },
+        { id: 26, section: "Reading 1", pid: "p4", ans: 3, stem: "The word <strong>it</strong> in paragraph 3 refers to ______.", opts: ["individual effort", "workplace", "career pathway", "reskilling"], exp: "Câu gốc: 'Reskilling, however, works best when it is built into the workplace...' → it thay cho reskilling.", colloc: [["be built into", "được tích hợp vào"], ["career pathway", "lộ trình nghề nghiệp"], ["on-the-job learning", "học ngay khi làm việc"]], vocab: [["reskilling (n)", "đào tạo lại kỹ năng"], ["credential (n)", "chứng chỉ/bằng cấp"]] },
+        { id: 27, section: "Reading 1", pid: "p4", ans: 1, stem: "Which of the following best paraphrases the underlined sentence in paragraph 3?", opts: ["Cooperation between employers and workers makes technological change completely unnecessary.", "Working together enables workers to treat technological advances as opportunities for progress rather than risks.", "Technological change is inherently dangerous unless employees choose to change jobs frequently.", "Greater workforce mobility is guaranteed regardless of whether employers and workers cooperate."], exp: "a threat → risks; a route towards greater mobility → opportunities for progress; such cooperation → working together.", trap: "Loại A, C, D vì thêm ý cực đoan/sai lệch (unnecessary, inherently dangerous, guaranteed regardless).", colloc: [["turn A into B", "biến A thành B"], ["greater mobility", "khả năng thăng tiến/dịch chuyển cao hơn"]], vocab: [["mobility (n)", "tính linh động/cơ hội thăng tiến"], ["inherently (adv)", "vốn dĩ"], ["cooperation (n)", "sự hợp tác"]] },
+        { id: 28, section: "Reading 1", pid: "p4", ans: 0, stem: "Which of the following is <strong>TRUE</strong> according to the passage?", opts: ["Many workers prefer acquiring new skills through their employers.", "Mastering a fixed set of tools guarantees lifelong career resilience.", "Employers prefer that workers learn entirely through individual effort.", "AI will completely replace all occupations in the near future."], exp: "Đoạn 4: 'Surveys suggest that many workers prefer learning through their employers...'", colloc: [["future-ready workforce", "nhân lực sẵn sàng cho tương lai"], ["a fixed set of tools", "bộ công cụ cố định"], ["invest in development", "đầu tư vào phát triển"]], vocab: [["career resilience (n)", "sức bền thích ứng nghề nghiệp"], ["transferable skills (n)", "kỹ năng có thể chuyển giao"], ["evolve (v)", "tiến triển/thay đổi"]] },
+        { id: 29, section: "Reading 1", pid: "p4", ans: 3, stem: "Which paragraph mentions that AI may change the nature of work without necessarily eliminating entire jobs?", opts: ["Paragraph 1", "Paragraph 3", "Paragraph 4", "Paragraph 2"], exp: "Đoạn 2: 'AI is more likely to reshape tasks than simply replace whole occupations.'", colloc: [["routine activities", "công việc lặp đi lặp lại"], ["eliminate entire jobs", "xóa bỏ hoàn toàn công việc"]], vocab: [["nature of work (n)", "bản chất công việc"], ["narrow technical expertise (n)", "chuyên môn kỹ thuật hẹp"]] },
+        { id: 30, section: "Reading 1", pid: "p4", ans: 1, stem: "Which paragraph refers to a means of formally acknowledging learners' achievements and tracking their development?", opts: ["Paragraph 4", "Paragraph 3", "Paragraph 2", "Paragraph 1"], exp: "Đoạn 3: 'Digital credentials can help record progress, while flexible options such as certifications...'", colloc: [["record progress", "ghi nhận tiến độ"], ["formally acknowledge", "công nhận chính thức"]], vocab: [["digital credential (n)", "chứng chỉ số"], ["certification (n)", "giấy chứng nhận"], ["flexible (adj)", "linh hoạt"]] },
+        { id: 31, section: "Reading 2", pid: "p5", ans: 3, stem: "Which of the following is <strong>NOT</strong> mentioned in paragraph 2 as an area of emphasis in China's education reform?", opts: ["job-related training", "cultural education", "scientific literacy", "physical education"], exp: "Đoạn 2 nêu scientific literacy, cultural attainment (= cultural education) và vocational skills (= job-related training). Không nhắc physical education.", colloc: [["place emphasis on sth", "đặt trọng tâm vào"], ["global race for top-tier talent", "cuộc đua toàn cầu về nhân tài hàng đầu"]], vocab: [["cultural attainment (n)", "trình độ văn hóa"], ["vocational skills (n)", "kỹ năng nghề"], ["top-tier (adj)", "hàng đầu"]] },
+        { id: 32, section: "Reading 2", pid: "p5", ans: 0, stem: "The word <strong>\"dual\"</strong> in paragraph 1 is <strong>CLOSEST</strong> in meaning to ______.", opts: ["double", "single", "gradual", "manual"], exp: "dual (kép, đôi — gồm hai mặt) ≈ double.", colloc: [["dual challenge", "thách thức kép"], ["falling birth rates", "tỷ lệ sinh giảm"], ["drive a shift in resources", "thúc đẩy dịch chuyển nguồn lực"]], vocab: [["demographics (n)", "nhân khẩu học"], ["cohort (n)", "nhóm/khóa học sinh"], ["shrinking population (n)", "dân số thu hẹp"], ["fuel (v)", "thúc đẩy"]] },
+        { id: 33, section: "Reading 2", pid: "p5", ans: 3, stem: "The word <strong>\"expanded\"</strong> in paragraph 2 is <strong>OPPOSITE</strong> in meaning to ______.", opts: ["examined", "extended", "reproduced", "reduced"], exp: "expanded (được mở rộng, tăng lên) >< reduced (bị cắt giảm).", trap: "Chú ý OPPOSITE để tránh chọn nhầm extended (đồng nghĩa).", colloc: [["university enrolments", "chỉ tiêu tuyển sinh đại học"], ["expand places", "mở rộng chỗ học"]], vocab: [["enrolment (n)", "số lượng tuyển sinh"], ["extended (adj)", "kéo dài/mở rộng"], ["reproduce (v)", "tái tạo"]] },
+        { id: 34, section: "Reading 2", pid: "p5", ans: 0, stem: "The word <strong>\"ones\"</strong> in paragraph 2 refers to ______.", opts: ["facilities", "places", "enrolments", "authorities"], exp: "'building new facilities, renovating existing facilities and making better use of available ones' → ones thay cho facilities.", colloc: [["make better use of", "tận dụng tốt hơn"], ["renovate existing facilities", "cải tạo cơ sở sẵn có"]], vocab: [["renovate (v)", "cải tạo/tu sửa"], ["facility (n)", "cơ sở vật chất"], ["authority (n)", "cơ quan chức năng"]] },
+        { id: 35, section: "Reading 2", pid: "p5", ans: 1, stem: "Which of the following best paraphrases the underlined sentence in paragraph 3?", opts: ["Class sizes will be reduced to make room for new buildings that will serve artistic and labor education across many local communities.", "Officials intend to improve educational quality by shrinking class sizes and repurposing some empty buildings for other uses.", "Officials consider saving money through smaller class sizes a higher priority than improving the overall quality of education.", "Officials plan to cut educational resources by reducing class sizes and closing unused buildings that once hosted school programs."], exp: "convert unused buildings into spaces for... = repurposing some empty buildings for other uses; aiming to improve quality.", trap: "C và D sai mục đích (nói ưu tiên cắt giảm/tiết kiệm); A đảo ngược nguyên nhân–kết quả.", colloc: [["convert A into B", "chuyển đổi A thành B"], ["excess resources", "nguồn lực dư thừa"], ["cut resources", "cắt giảm nguồn lực"]], vocab: [["repurpose (v)", "chuyển đổi mục đích sử dụng"], ["labour education (n)", "giáo dục lao động"], ["shrink (v)", "thu hẹp"]] },
+        { id: 36, section: "Reading 2", pid: "p5", ans: 2, stem: "Which of the following is <strong>TRUE</strong> according to the passage?", opts: ["Enrolment in kindergartens rose significantly between 2021 and 2025 in China.", "Leading universities in China plan to reduce their student enrolments soon.", "China has experienced a rise in research-oriented universities funded by billionaires.", "The demand for higher education is steadily falling alongside the national birth rates."], exp: "Đoạn 2: 'China has seen a growing number of billionaire-backed, research-focused universities in recent years...'", colloc: [["research-oriented", "định hướng nghiên cứu"], ["scientific and technological innovation", "đổi mới khoa học công nghệ"]], vocab: [["billionaire-backed (adj)", "do tỷ phú tài trợ"], ["innovation (n)", "sự đổi mới"], ["steadily (adv)", "đều đặn"]] },
+        { id: 37, section: "Reading 2", pid: "p5", ans: 1, stem: "Which paragraph mentions the specific decline in student enrolment for younger age groups?", opts: ["Paragraph 1", "Paragraph 3", "Paragraph 2", "Paragraph 1 and 2"], exp: "Đoạn 3: 'Between 2021 and 2025, enrolment in kindergartens, primary schools and junior high schools fell by nearly 17 million students.'", colloc: [["the reverse", "điều ngược lại"], ["drop by", "giảm đi (mức)"]], vocab: [["kindergarten (n)", "mầm non"], ["junior high school (n)", "THCS"], ["excess (adj)", "dư thừa"]] },
+        { id: 38, section: "Reading 2", pid: "p5", ans: 2, stem: "According to paragraph 2, which of the following is <strong>NOT</strong> a method planned to create more high-school places?", opts: ["Renovating and upgrading existing high school facilities", "Making better use of currently available facilities", "Converting university campuses into high schools", "Building new facilities for local high schools"], exp: "Đoạn 2 nêu 3 cách: xây mới (D), cải tạo cơ sở cũ (A), tận dụng cơ sở sẵn có (B). Không có chuyển khuôn viên đại học thành THPT (C).", colloc: [["create more places", "tạo thêm chỗ học"], ["high-quality economic growth", "tăng trưởng kinh tế chất lượng cao"]], vocab: [["campus (n)", "khuôn viên trường ĐH"], ["upgrade (v)", "nâng cấp"]] },
+        { id: 39, section: "Reading 2", pid: "p5", ans: 3, stem: "Which sentence best summarizes paragraph 2?", opts: ["Top universities may soon enrol more students than high schools can accommodate, so authorities often renovate existing facilities and build new facilities.", "Most new high-school places will probably come from billionaire-backed universities, since authorities now increasingly stress scientific literacy, cultural attainment and vocational skills.", "Authorities plan to create more high-school places mainly by closing unused facilities, while top universities may reduce enrolments to support research-focused universities.", "China plans to expand educational opportunities for older students by improving high-school facilities and increasing university enrolments."], exp: "Đoạn 2 xoay quanh mở rộng cơ hội học tập cho bậc lớn hơn (THPT & đại học) qua cải thiện cơ sở THPT và tăng chỉ tiêu ĐH.", trap: "A suy diễn; B gán sai nguồn chỗ học THPT; C trái ngược ý đoạn 2.", colloc: [["expand educational opportunities", "mở rộng cơ hội học tập"]], vocab: [["summarize (v)", "tóm tắt"], ["accommodate (v)", "chứa/đáp ứng đủ"]] },
+        { id: 40, section: "Reading 2", pid: "p5", ans: 3, stem: "What can be inferred from the reading passage?", opts: ["Most schools will probably face excess resources soon because falling birth rates are now shrinking senior high school cohorts.", "Smaller class sizes will often be introduced in senior high schools, mainly since fewer young children are starting school.", "Some top universities may need to reduce enrolments since the education system faces a dual challenge from shrinking numbers.", "Every stage of schooling is being reshaped by shifts in newborn numbers, though the pressures point in opposite directions."], exp: "Suy luận tổng quát: biến động tỷ lệ sinh tác động mọi cấp học nhưng theo hai hướng ngược nhau — bậc nhỏ thiếu học sinh, bậc lớn cần mở rộng chỗ học.", trap: "A, B, C đều nhầm lẫn áp lực của cấp nhỏ và cấp lớn.", colloc: [["point in opposite directions", "hướng về hai phía ngược nhau"], ["stage of schooling", "cấp học"]], vocab: [["infer (v)", "suy luận"], ["newborn (n)", "trẻ sơ sinh"], ["pressure (n)", "áp lực"]] }
+      ];
+
+      // App State
+      const state = {
+        mode: 'practice', // 'test' | 'practice'
+        view: 'focus', // 'focus' | 'paper'
+        currentIdx: 0,
+        showingResults: false,
+        reviewWrongOnly: false,
+        soundOn: true,
+        hlActive: false,
+        hlColor: 'yellow',
+        eraserOn: false,
+        timerLeft: TOTAL_SECONDS,
+        timerRunning: true,
+        timerInterval: null,
+        submittedAt: null,
+        timeSpentSec: 0,
+        vocabFilter: 'All',
+        vocab: loadVocab(),
+        passageHtmlCache: {},
+        modeState: {
+          test: { answers: {}, submitted: false },
+          practice: { answers: {}, revealed: {} }
+        }
+      };
+
+      // Cache initial passage HTML
+      Object.keys(PASSAGES).forEach(k => {
+        state.passageHtmlCache[k] = PASSAGES[k].html;
+      });
+
+      // DOM shortcuts
+      const $ = id => document.getElementById(id);
+
+      // Web Audio API
+      let audioCtx = null;
+      function playTone(type) {
+        if (!state.soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          if (type === 'click') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+            osc.start(now);
+            osc.stop(now + 0.055);
+          } else if (type === 'correct') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.09);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.start(now);
+            osc.stop(now + 0.3);
+          } else if (type === 'wrong') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.linearRampToValueAtTime(165, now + 0.16);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          } else if (type === 'submit') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.setValueAtTime(554.37, now + 0.1);
+            osc.frequency.setValueAtTime(659.25, now + 0.2);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+            osc.start(now);
+            osc.stop(now + 0.46);
+          }
+        } catch (e) {}
+      }
+
+      // Utilities
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function stripTags(html) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = html;
+        return tmp.textContent || tmp.innerText || '';
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
+      function openDialog({ title, message, showCancel = false, okText = 'Confirm' }) {
+        return new Promise(resolve => {
+          $('dialogTitle').textContent = title;
+          $('dialogMessage').textContent = message;
+          $('dialogCancelBtn').classList.toggle('hidden', !showCancel);
+          $('dialogOkBtn').textContent = okText;
+          const modal = $('dialogModal');
+          modal.classList.add('open');
+
+          const cleanup = val => {
+            modal.classList.remove('open');
+            $('dialogOkBtn').onclick = null;
+            $('dialogCancelBtn').onclick = null;
+            resolve(val);
+          };
+          $('dialogOkBtn').onclick = () => cleanup(true);
+          $('dialogCancelBtn').onclick = () => cleanup(false);
+        });
+      }
+
+      // Vocab Storage
+      function loadVocab() {
+        try {
+          const raw = localStorage.getItem(VOCAB_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveVocabStore() {
+        try {
+          localStorage.setItem(VOCAB_STORAGE_KEY, JSON.stringify(state.vocab));
+        } catch (e) {}
+        renderHlToolbars();
+      }
+
+      function addVocabEntry({ word, cat = 'Word', meaning = '', context = '', qNum = null }) {
+        const clean = (word || '').trim();
+        if (!clean) return false;
+        const exists = state.vocab.some(v => v.word.toLowerCase() === clean.toLowerCase());
+        if (exists) {
+          showToast(`Already saved: "${clean}"`);
+          return false;
+        }
+        state.vocab.unshift({
+          id: Date.now() + Math.random().toString(16).slice(2, 6),
+          word: clean,
+          cat,
+          meaning: meaning.trim(),
+          context: (context || '').trim(),
+          qNum
+        });
+        saveVocabStore();
+        showToast(`Saved "${clean}" to Vocab Notebook`);
+        return true;
+      }
+
+      // Format Timer
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = String(Math.floor(s / 60)).padStart(2, '0');
+        const r = String(s % 60).padStart(2, '0');
+        return `${m}:${r}`;
+      }
+
+      function startTimer() {
+        stopTimer();
+        state.timerRunning = true;
+        $('timerToggleBtn').textContent = '❚❚';
+        state.timerInterval = setInterval(() => {
+          if (state.mode !== 'test' || state.modeState.test.submitted || !state.timerRunning) return;
+          state.timerLeft -= 1;
+          updateTimerUI();
+          if (state.timerLeft <= 0) {
+            state.timerLeft = 0;
+            updateTimerUI();
+            submitTest(true);
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+        }
+      }
+
+      function updateTimerUI() {
+        $('timerDisplay').textContent = formatTime(state.timerLeft);
+        $('timerPill').classList.toggle('warning', state.timerLeft <= 300 && !state.modeState.test.submitted);
+        $('timerPill').classList.toggle('hidden', state.mode !== 'test');
+      }
+
+      // Helpers for current mode
+      function getCurStore() {
+        return state.mode === 'test' ? state.modeState.test : state.modeState.practice;
+      }
+
+      function isGradedView() {
+        return state.mode === 'practice' || state.modeState.test.submitted;
+      }
+
+      function isQuestionRevealed(qId) {
+        if (state.mode === 'test') return state.modeState.test.submitted;
+        return Boolean(state.modeState.practice.revealed[qId]);
+      }
+
+      function getWrongOrSkippedIndices() {
+        const store = getCurStore();
+        return QUESTIONS
+          .map((q, idx) => ({ q, idx }))
+          .filter(({ q }) => {
+            if (state.mode === 'practice' && !state.modeState.practice.revealed[q.id]) return false;
+            return store.answers[q.id] !== q.ans;
+          })
+          .map(({ idx }) => idx);
+      }
+
+      // Sync active passage HTML back to cache before switching
+      function cacheCurrentPassageHtml() {
+        const q = QUESTIONS[state.currentIdx];
+        if (!q || !q.pid || state.view !== 'focus') return;
+        const body = $('passageBody');
+        if (!body || !body.innerHTML.trim()) return;
+        const clone = body.cloneNode(true);
+        clone.querySelectorAll('.active-blank').forEach(el => el.classList.remove('active-blank'));
+        state.passageHtmlCache[q.pid] = clone.innerHTML;
+      }
+
+      // Render Highlighter Toolbars (shared design in Focus & Paper views)
+      function renderHlToolbars() {
+        const count = state.vocab.length;
+        const html = `
+          <button class="hl-btn ${state.hlActive && !state.eraserOn ? 'active' : ''}" data-act="toggle-hl" title="Toggle Highlighter (H)">H</button>
+          ${HL_COLORS.map(c => `
+            <button class="swatch ${state.hlColor === c.key && !state.eraserOn ? 'active' : ''}"
+              style="background:${c.hex};" data-act="color" data-color="${c.key}" title="Highlight: ${c.label}"></button>
+          `).join('')}
+          <button class="hl-btn ${state.eraserOn ? 'active' : ''}" data-act="eraser" title="Eraser (click highlight to remove; double-click to clear passage)">⌫</button>
+          <div class="hl-divider"></div>
+          <button class="hl-btn" data-act="vocab" title="Save selection / Open Vocab Notebook (V)">
+            ★
+            ${count > 0 ? `<span class="vocab-badge">${count}</span>` : ''}
+          </button>
+        `;
+        $('focusHlBar').innerHTML = html;
+        $('paperHlBar').innerHTML = html;
+      }
+
+      // Render Explanation Card HTML
+      function buildExplanationHtml(q) {
+        const ansLetter = LETTERS[q.ans];
+        const ansText = q.opts[q.ans];
+        const collocHtml = (q.colloc && q.colloc.length) ? `
+          <div>
+            <div class="note-block-title">Collocations &amp; Structures</div>
+            <div class="chip-wrap">
+              ${q.colloc.map(([phrase, mean]) => `
+                <span class="note-chip colloc">
+                  <span><strong>${escapeHtml(phrase)}</strong> — ${escapeHtml(mean)}</span>
+                  <button class="chip-save-btn" type="button" data-save-word="${escapeHtml(phrase)}" data-save-mean="${escapeHtml(mean)}" data-save-cat="Collocation" data-save-q="${q.id}" title="Save to Vocab Notebook">+</button>
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+        const vocabHtml = (q.vocab && q.vocab.length) ? `
+          <div>
+            <div class="note-block-title">Key / Difficult Vocabulary</div>
+            <div class="chip-wrap">
+              ${q.vocab.map(([word, mean]) => `
+                <span class="note-chip vocab">
+                  <span><strong>${escapeHtml(word)}</strong> — ${escapeHtml(mean)}</span>
+                  <button class="chip-save-btn" type="button" data-save-word="${escapeHtml(word)}" data-save-mean="${escapeHtml(mean)}" data-save-cat="Word" data-save-q="${q.id}" title="Save to Vocab Notebook">+</button>
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+        return `
+          <div class="exp-card">
+            <div class="exp-head">✓ Correct Answer: ${ansLetter}. ${escapeHtml(ansText)}</div>
+            <div class="exp-text">${escapeHtml(q.exp)}</div>
+            ${q.trap ? `<div class="trap-box"><span class="trap-badge">TRAP</span><span>${escapeHtml(q.trap)}</span></div>` : ''}
+            ${collocHtml}
+            ${vocabHtml}
+          </div>
+        `;
+      }
+
+      // Render Status Bar (Section Tabs, Legend, 40 Pills)
+      function renderStatusBar() {
+        const curQ = QUESTIONS[state.currentIdx];
+        $('sectionTabs').innerHTML = SECTIONS.map(sec => `
+          <button type="button" class="sec-tab ${curQ.section === sec.key ? 'active' : ''}" data-sec="${sec.key}">${sec.label}</button>
+        `).join('');
+
+        const store = getCurStore();
+        const graded = isGradedView();
+        let answered = 0, correct = 0, wrong = 0;
+        QUESTIONS.forEach(q => {
+          const pick = store.answers[q.id];
+          if (pick !== undefined) {
+            answered++;
+            if (pick === q.ans) correct++;
+            else wrong++;
+          }
+        });
+        const skipped = 40 - answered;
+
+        if (!graded) {
+          $('legendStrip').innerHTML = `
+            <span class="legend-item"><span class="dot answered"></span>Answered: ${answered} / 40</span>
+            <span class="legend-item"><span class="dot skipped"></span>Unanswered: ${skipped}</span>
+          `;
+        } else {
+          $('legendStrip').innerHTML = `
+            <span class="legend-item"><span class="dot correct"></span>Correct: ${correct}</span>
+            <span class="legend-item"><span class="dot wrong"></span>Wrong: ${wrong}</span>
+            <span class="legend-item"><span class="dot skipped"></span>Skipped: ${skipped}</span>
+          `;
+        }
+
+        const wrongSet = new Set(getWrongOrSkippedIndices());
+        $('pillsGrid').innerHTML = QUESTIONS.map((q, idx) => {
+          const pick = store.answers[q.id];
+          const rev = isQuestionRevealed(q.id);
+          let cls = 'q-pill';
+          if (rev && pick !== undefined) {
+            cls += pick === q.ans ? ' correct' : ' wrong';
+          } else if (pick !== undefined) {
+            cls += ' answered';
+          }
+          if (idx === state.currentIdx && !state.showingResults) cls += ' current';
+          if (state.reviewWrongOnly && !wrongSet.has(idx)) cls += ' dimmed';
+          return `<button type="button" class="${cls}" data-qidx="${idx}">${q.id}</button>`;
+        }).join('');
+
+        // Update review wrong button count
+        const wc = wrongSet.size;
+        const showRev = isGradedView() && wc > 0 && !state.showingResults;
+        $('reviewWrongBtn').classList.toggle('hidden', !showRev);
+        $('reviewWrongBtn').textContent = `Review Wrong (${wc})`;
+
+        if (state.reviewWrongOnly) {
+          const list = getWrongOrSkippedIndices();
+          const pos = Math.max(0, list.indexOf(state.currentIdx)) + 1;
+          $('reviewBanner').classList.remove('hidden');
+          $('reviewBannerText').textContent = `Wrong Review: ${pos} / ${list.length}`;
+        } else {
+          $('reviewBanner').classList.add('hidden');
+        }
+      }
+
+      // Render Control Bar state
+      function renderControls() {
+        $('modeTestBtn').classList.toggle('active', state.mode === 'test');
+        $('modePracticeBtn').classList.toggle('active', state.mode === 'practice');
+        $('viewFocusBtn').classList.toggle('active', state.view === 'focus');
+        $('viewPaperBtn').classList.toggle('active', state.view === 'paper');
+
+        const isTest = state.mode === 'test';
+        const submitted = state.modeState.test.submitted;
+
+        $('studentInputs').classList.toggle('hidden', !isTest);
+        ['stuName', 'stuClass', 'stuId'].forEach(id => { $(id).disabled = submitted; });
+
+        const canSubmit = isTest && !submitted;
+        $('submitTestBtn').classList.toggle('hidden', !canSubmit);
+        $('submitBottomBtn').classList.toggle('hidden', !canSubmit);
+        $('omrFooter').classList.toggle('hidden', !canSubmit);
+        $('resultsSummaryBtn').classList.toggle('hidden', !(isTest && submitted));
+        $('exportPdfBtn').classList.toggle('hidden', !(isTest && submitted));
+        $('answerKeyPdfBtn').classList.toggle('hidden', isTest);
+        $('showAnsBtn').classList.toggle('hidden', isTest || state.view !== 'focus');
+
+        updateTimerUI();
+      }
+
+      // Render Focus View
+      function renderFocusView() {
+        const q = QUESTIONS[state.currentIdx];
+        const sec = SECTIONS.find(s => s.key === q.section);
+        const ws = $('focusView');
+
+        if (q.pid) {
+          ws.classList.remove('single');
+          ws.classList.add('split');
+          $('passageTitle').textContent = PASSAGES[q.pid].title;
+          $('passageRubric').textContent = sec.rubric;
+          const body = $('passageBody');
+          body.innerHTML = state.passageHtmlCache[q.pid] || PASSAGES[q.pid].html;
+          body.querySelectorAll('.active-blank').forEach(el => el.classList.remove('active-blank'));
+          const activeBlank = body.querySelector(`[data-blank="${q.id}"]`);
+          if (activeBlank) {
+            activeBlank.classList.add('active-blank');
+            activeBlank.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          }
+        } else {
+          ws.classList.remove('split');
+          ws.classList.add('single');
+        }
+
+        const store = getCurStore();
+        const pick = store.answers[q.id];
+        const rev = isQuestionRevealed(q.id);
+        const locked = state.mode === 'test' && state.modeState.test.submitted;
+        const maxOptLen = Math.max(...q.opts.map(o => o.length));
+        const twoCol = !q.pid && maxOptLen < 22;
+
+        const arrHtml = q.items ? `
+          <div class="arrangement-box">
+            ${q.items.map(([ltr, text]) => `
+              <div class="arr-item"><span class="arr-letter">${ltr}</span><span>${text}</span></div>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const optsHtml = q.opts.map((opt, oi) => {
+          let cls = 'opt-btn';
+          if (rev) {
+            if (oi === q.ans) cls += ' correct';
+            else if (pick === oi && oi !== q.ans) cls += ' wrong';
+          } else if (pick === oi) {
+            cls += ' selected';
+          }
+          return `
+            <button type="button" class="${cls}" data-opt="${oi}" ${locked ? 'disabled' : ''}>
+              <span class="opt-key">${LETTERS[oi]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join('');
+
+        $('questionPane').innerHTML = `
+          <div class="q-meta">
+            <span class="q-badge">Question ${q.id} / 40</span>
+            <span class="q-sec-label">${sec.full}</span>
+          </div>
+          <div class="q-stem">${q.stem}</div>
+          ${arrHtml}
+          <div class="options-list ${twoCol ? 'two-col' : ''}">${optsHtml}</div>
+          ${rev ? buildExplanationHtml(q) : ''}
+        `;
+
+        $('prevBtn').disabled = state.currentIdx === 0 && !state.reviewWrongOnly;
+        $('nextBtn').disabled = state.currentIdx === QUESTIONS.length - 1 && !state.reviewWrongOnly;
+        $('bottomNav').classList.remove('hidden');
+      }
+
+      // Render Full Paper View
+      function renderPaperView() {
+        const store = getCurStore();
+        const locked = state.mode === 'test' && state.modeState.test.submitted;
+        const sName = $('stuName').value.trim() || '________________________';
+        const sClass = $('stuClass').value.trim() || '________';
+        const sId = $('stuId').value.trim() || '____________';
+
+        let answeredCount = 0;
+        QUESTIONS.forEach(q => { if (store.answers[q.id] !== undefined) answeredCount++; });
+        $('omrCount').textContent = `${answeredCount}/40`;
+
+        const sectionsHtml = SECTIONS.map(sec => {
+          const qs = QUESTIONS.filter(q => q.section === sec.key);
+          const pid = qs[0].pid;
+          const passageHtml = pid ? `<div class="paper-passage" data-pid="${pid}">${state.passageHtmlCache[pid] || PASSAGES[pid].html}</div>` : '';
+          const qsHtml = qs.map((q, localIdx) => {
+            const pick = store.answers[q.id];
+            const rev = isQuestionRevealed(q.id);
+            const maxLen = Math.max(...q.opts.map(o => o.length));
+            const oneCol = maxLen > 48;
+            const arrHtml = q.items ? `
+              <div class="arrangement-box" style="margin-bottom:8px;padding:10px 14px;font-size:13.8px;">
+                ${q.items.map(([ltr, text]) => `<div class="arr-item"><span class="arr-letter">${ltr}</span><span>${text}</span></div>`).join('')}
+              </div>
+            ` : '';
+            const optsHtml = q.opts.map((opt, oi) => {
+              let cls = 'paper-opt';
+              if (rev) {
+                if (oi === q.ans) cls += ' correct';
+                else if (pick === oi && oi !== q.ans) cls += ' wrong';
+              } else if (pick === oi) {
+                cls += ' selected';
+              }
+              return `<button type="button" class="${cls}" data-pq="${q.id}" data-popt="${oi}" ${locked ? 'disabled' : ''}><strong>${LETTERS[oi]}.</strong><span>${escapeHtml(opt)}</span></button>`;
+            }).join('');
+            return `
+              <div class="paper-q ${QUESTIONS[state.currentIdx].id === q.id ? 'active-q' : ''}" id="paper-q-${q.id}">
+                <div class="paper-q-stem"><strong class="qnum">Question ${q.id}:</strong> ${q.stem}</div>
+                ${arrHtml}
+                <div class="paper-opts ${oneCol ? 'one-col' : ''}">${optsHtml}</div>
+                ${rev ? `<div style="margin-top:8px;">${buildExplanationHtml(q)}</div>` : ''}
+              </div>
+            `;
+          }).join('');
+          return `
+            <section class="paper-section" id="paper-sec-${sec.key.replace(/\s+/g, '-')}">
+              <div class="paper-sec-rubric">${sec.rubric}</div>
+              ${passageHtml}
+              ${qsHtml}
+            </section>
+          `;
+        }).join('');
+
+        $('paperSheet').innerHTML = `
+          <div class="paper-header">
+            <div class="paper-header-top">
+              <div>
+                <strong>HO CHI MINH CITY DEPARTMENT OF EDUCATION AND TRAINING</strong>
+                <strong>BUI THI XUAN HIGH SCHOOL</strong>
+              </div>
+              <div>
+                <strong>FIRST SEMESTER FINAL EXAM · 2026–2027</strong>
+                <span>ENGLISH 12 · Time allowed: 60 minutes (40 multiple-choice questions)</span><br/>
+                <span class="paper-code-badge">EXAM CODE: 1287</span>
+              </div>
+            </div>
+            <div class="paper-student-row">
+              <span><strong>Full name:</strong> ${escapeHtml(sName)}</span>
+              <span><strong>Class:</strong> ${escapeHtml(sClass)}</span>
+              <span><strong>Candidate ID:</strong> ${escapeHtml(sId)}</span>
+            </div>
+          </div>
+          ${sectionsHtml}
+          <div class="paper-end">--- THE END ---</div>
+        `;
+
+        // Render OMR Bubble Sheet
+        $('omrBody').innerHTML = QUESTIONS.map(q => {
+          const pick = store.answers[q.id];
+          const rev = isQuestionRevealed(q.id);
+          const bubbles = LETTERS.map((ltr, oi) => {
+            let cls = 'omr-bubble';
+            if (rev) {
+              if (oi === q.ans) cls += ' correct';
+              else if (pick === oi && oi !== q.ans) cls += ' wrong';
+            } else if (pick === oi) {
+              cls += ' selected';
+            }
+            return `<button type="button" class="${cls}" data-omrq="${q.id}" data-omropt="${oi}" ${locked ? 'disabled' : ''}>${ltr}</button>`;
+          }).join('');
+          return `<div class="omr-row ${QUESTIONS[state.currentIdx].id === q.id ? 'active-q' : ''}" data-omrjump="${q.id}"><span class="omr-num">${q.id}.</span>${bubbles}</div>`;
+        }).join('');
+
+        $('bottomNav').classList.add('hidden');
+      }
+
+      // Render Results Dashboard
+      function renderResults() {
+        const answers = state.modeState.test.answers;
+        let correct = 0, wrong = 0, skipped = 0;
+        QUESTIONS.forEach(q => {
+          const p = answers[q.id];
+          if (p === undefined) skipped++;
+          else if (p === q.ans) correct++;
+          else wrong++;
+        });
+        const score10 = (correct / 40) * 10;
+        const circ = 339.29;
+        const offset = circ * (1 - correct / 40);
+
+        $('donutArc').setAttribute('stroke-dashoffset', offset.toFixed(2));
+        $('donutArc').setAttribute('stroke', score10 >= 8 ? '#216B46' : score10 >= 5 ? '#C88A2B' : '#9B2335');
+        $('donutScore').textContent = score10.toFixed(2);
+        const stuLabel = $('stuName').value.trim();
+        const clsLabel = $('stuClass').value.trim();
+        const whoPart = stuLabel ? `${stuLabel}${clsLabel ? ` (${clsLabel})` : ''} · ` : '';
+        $('resultMetaText').textContent = `${whoPart}Time spent: ${formatTime(state.timeSpentSec)} / 60:00 · ${correct}/40 correct · ${score10.toFixed(2)} / 10.00`;
+
+        $('resultStatsList').innerHTML = `
+          <div class="stat-row" style="color:var(--good);"><span class="dot correct"></span>Correct: ${correct} / 40</div>
+          <div class="stat-row" style="color:var(--bad);"><span class="dot wrong"></span>Incorrect: ${wrong}</div>
+          <div class="stat-row" style="color:var(--ink-muted);"><span class="dot skipped"></span>Skipped: ${skipped}</div>
+        `;
+
+        const wrongTotal = wrong + skipped;
+        $('resReviewWrongBtn').textContent = `Review Wrong (${wrongTotal})`;
+        $('resReviewWrongBtn').disabled = wrongTotal === 0;
+
+        $('breakdownBody').innerHTML = SECTIONS.map(sec => {
+          const qs = QUESTIONS.filter(q => q.section === sec.key);
+          let c = 0, w = 0, s = 0;
+          qs.forEach(q => {
+            const p = answers[q.id];
+            if (p === undefined) s++;
+            else if (p === q.ans) c++;
+            else w++;
+          });
+          const acc = Math.round((c / qs.length) * 100);
+          return `
+            <tr>
+              <td>${sec.label}</td>
+              <td>${qs.length}</td>
+              <td style="color:var(--good);font-weight:700;">${c}</td>
+              <td style="color:var(--bad);font-weight:700;">${w}</td>
+              <td style="color:var(--ink-muted);">${s}</td>
+              <td><strong>${acc}%</strong></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Main Render Dispatcher
+      function renderAll() {
+        renderControls();
+        renderStatusBar();
+        renderHlToolbars();
+
+        if (state.showingResults && state.mode === 'test' && state.modeState.test.submitted) {
+          $('resultsView').classList.remove('hidden');
+          $('focusView').classList.add('hidden');
+          $('paperView').classList.add('hidden');
+          $('bottomNav').classList.add('hidden');
+          renderResults();
+          return;
+        }
+
+        $('resultsView').classList.add('hidden');
+        if (state.view === 'focus') {
+          $('focusView').classList.remove('hidden');
+          $('paperView').classList.add('hidden');
+          renderFocusView();
+        } else {
+          $('focusView').classList.add('hidden');
+          $('paperView').classList.remove('hidden');
+          renderPaperView();
+        }
+      }
+
+      // Select Answer Handler
+      function selectOption(qId, optIdx) {
+        if (state.mode === 'test' && state.modeState.test.submitted) return;
+        const q = QUESTIONS.find(x => x.id === qId);
+        if (!q) return;
+
+        if (state.mode === 'test') {
+          state.modeState.test.answers[qId] = optIdx;
+          playTone('click');
+        } else {
+          state.modeState.practice.answers[qId] = optIdx;
+          state.modeState.practice.revealed[qId] = true;
+          playTone(optIdx === q.ans ? 'correct' : 'wrong');
+        }
+
+        renderStatusBar();
+        if (state.view === 'focus') renderFocusView();
+        else renderPaperView();
+      }
+
+      // Submit Test (can be submitted anytime in Test Mode, even with unanswered questions)
+      async function submitTest(auto = false) {
+        if (state.modeState.test.submitted) return;
+        const answered = Object.keys(state.modeState.test.answers).length;
+        const unanswered = QUESTIONS.length - answered;
+        if (!auto) {
+          const ok = await openDialog({
+            title: 'Submit Test Now?',
+            message: `You have answered ${answered} / ${QUESTIONS.length} questions (${unanswered} unanswered). You can submit at any time — unanswered items will be counted as skipped, and your answers will be locked and graded.`,
+            showCancel: true,
+            okText: 'Submit Now'
+          });
+          if (!ok) return;
+        }
+
+        stopTimer();
+        state.modeState.test.submitted = true;
+        state.timeSpentSec = TOTAL_SECONDS - state.timerLeft;
+        state.submittedAt = new Date().toLocaleString();
+        state.showingResults = true;
+        playTone('submit');
+        showToast(auto ? 'Time is up! Test submitted automatically.' : 'Test submitted successfully.');
+        renderAll();
+      }
+
+      // Navigation
+      function goToQuestion(idx) {
+        cacheCurrentPassageHtml();
+        state.showingResults = false;
+        state.currentIdx = Math.max(0, Math.min(QUESTIONS.length - 1, idx));
+        renderAll();
+        if (state.view === 'paper') {
+          const el = document.getElementById(`paper-q-${QUESTIONS[state.currentIdx].id}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      function stepQuestion(dir) {
+        if (state.reviewWrongOnly) {
+          const list = getWrongOrSkippedIndices();
+          if (!list.length) return;
+          const pos = list.indexOf(state.currentIdx);
+          const nextPos = (pos + dir + list.length) % list.length;
+          goToQuestion(list[nextPos]);
+        } else {
+          goToQuestion(state.currentIdx + dir);
+        }
+      }
+
+      // Highlighter Logic
+      function applyHighlight(colorKey) {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+        const range = sel.getRangeAt(0);
+        const container = range.commonAncestorContainer.nodeType === 1
+          ? range.commonAncestorContainer
+          : range.commonAncestorContainer.parentElement;
+        if (!container || (!container.closest('#passageBody') && !container.closest('#questionPane') && !container.closest('#paperSheet'))) {
+          return;
+        }
+        try {
+          const mark = document.createElement('mark');
+          mark.className = 'user-hl';
+          mark.setAttribute('data-color', colorKey);
+          range.surroundContents(mark);
+          sel.removeAllRanges();
+          cacheCurrentPassageHtml();
+        } catch (e) {
+          // Cross-element fallback: wrap selected text cleanly
+          const frag = range.extractContents();
+          const mark = document.createElement('mark');
+          mark.className = 'user-hl';
+          mark.setAttribute('data-color', colorKey);
+          mark.appendChild(frag);
+          range.insertNode(mark);
+          sel.removeAllRanges();
+          cacheCurrentPassageHtml();
+        }
+        hideSelectionTooltip();
+      }
+
+      // Selection Tooltip
+      function hideSelectionTooltip() {
+        $('selectionTooltip').classList.remove('show');
+      }
+
+      function checkSelectionForTooltip(ev) {
+        if (ev && (ev.target.closest('#selectionTooltip') || ev.target.closest('.hl-pill-bar') || ev.target.closest('.modal-card'))) return;
+        const sel = window.getSelection();
+        const text = sel ? sel.toString().trim() : '';
+        if (!text || text.length > 140) {
+          hideSelectionTooltip();
+          return;
+        }
+        if (state.hlActive && !state.eraserOn) {
+          applyHighlight(state.hlColor);
+          return;
+        }
+        const range = sel.getRangeAt(0);
+        const rect = range.getBoundingClientRect();
+        if (!rect.width && !rect.height) {
+          hideSelectionTooltip();
+          return;
+        }
+        const tip = $('selectionTooltip');
+        tip.style.left = `${Math.min(window.innerWidth - 110, Math.max(110, rect.left + rect.width / 2))}px`;
+        tip.style.top = `${Math.max(54, rect.top - 8)}px`;
+        tip.classList.add('show');
+      }
+
+      // Vocab Modal
+      function openVocabModal(prefillWord = '', prefillContext = '') {
+        $('vWordInput').value = prefillWord;
+        $('vMeaningInput').value = '';
+        $('vocabModal').dataset.context = prefillContext;
+        renderVocabModal();
+        $('vocabModal').classList.add('open');
+        if (prefillWord) $('vMeaningInput').focus();
+        else $('vWordInput').focus();
+      }
+
+      function renderVocabModal() {
+        const cats = ['All', 'Word', 'Collocation', 'Structure', 'Phrasal Verb'];
+        $('vocabFilterTabs').innerHTML = cats.map(c => `
+          <button type="button" class="sec-tab ${state.vocabFilter === c ? 'active' : ''}" data-vcat="${c}">${c}</button>
+        `).join('');
+
+        const filtered = state.vocabFilter === 'All'
+          ? state.vocab
+          : state.vocab.filter(v => v.cat === state.vocabFilter);
+
+        if (!filtered.length) {
+          $('vocabList').innerHTML = `<div style="text-align:center;color:var(--ink-muted);font-size:13px;padding:20px;">No saved vocabulary yet. Select text in any passage or click <strong>+</strong> on explanation chips to save.</div>`;
+          return;
+        }
+
+        $('vocabList').innerHTML = filtered.map(v => `
+          <div class="vocab-item">
+            <div class="vocab-item-top">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="vocab-word">${escapeHtml(v.word)}</span>
+                <span class="vocab-tag">${escapeHtml(v.cat)}</span>
+                ${v.qNum ? `<span class="vocab-tag">Q${v.qNum}</span>` : ''}
+              </div>
+              <button class="btn btn-burgundy" style="padding:3px 9px;font-size:11px;" type="button" data-vdel="${v.id}">Delete</button>
+            </div>
+            ${v.context ? `<div class="vocab-context">"${escapeHtml(v.context)}"</div>` : ''}
+            <input class="vocab-meaning-input" type="text" value="${escapeHtml(v.meaning)}" placeholder="Add Vietnamese meaning / note..." data-vmean="${v.id}" />
+          </div>
+        `).join('');
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      // Print helper with clean suggested PDF filename
+      function printWithTitle(suggestedTitle) {
+        const prevTitle = document.title;
+        let restored = false;
+        const restore = () => {
+          if (restored) return;
+          restored = true;
+          document.title = prevTitle;
+          window.removeEventListener('afterprint', restore);
+        };
+        document.title = suggestedTitle;
+        window.addEventListener('afterprint', restore);
+        window.print();
+        setTimeout(restore, 1500);
+      }
+
+      // Printable A4 Vocabulary Notebook PDF
+      async function printVocabPdf() {
+        if (!state.vocab.length) {
+          await openDialog({
+            title: 'No Saved Vocabulary',
+            message: 'Your Vocabulary Notebook is currently empty. Select text in a passage or click + on explanation chips to save words before exporting PDF.',
+            showCancel: false,
+            okText: 'OK'
+          });
+          return;
+        }
+        const area = $('printArea');
+        const sName = $('stuName').value.trim();
+        const sClass = $('stuClass').value.trim();
+        const studentLine = (sName || sClass)
+          ? `Student: <strong>${escapeHtml(sName || 'Student')}</strong>${sClass ? ` · Class: ${escapeHtml(sClass)}` : ''}<br/>`
+          : '';
+        const exportedAt = new Date().toLocaleString();
+
+        const counts = { Word: 0, Collocation: 0, Structure: 0, 'Phrasal Verb': 0 };
+        state.vocab.forEach(v => {
+          counts[v.cat] = (counts[v.cat] || 0) + 1;
+        });
+
+        const summaryPills = Object.entries(counts)
+          .filter(([, n]) => n > 0)
+          .map(([cat, n]) => `<span class="pr-vocab-pill">${escapeHtml(cat)}: ${n}</span>`)
+          .join('');
+
+        const rowsHtml = state.vocab.map((v, idx) => `
+          <tr>
+            <td style="text-align:center;font-weight:700;width:30px;">${idx + 1}</td>
+            <td style="width:32%;">
+              <div class="pr-vocab-word">${escapeHtml(v.word)}</div>
+              ${v.context ? `<div class="pr-vocab-ctx">"${escapeHtml(v.context)}"</div>` : ''}
+            </td>
+            <td style="width:94px;"><span class="pr-vocab-cat">${escapeHtml(v.cat)}</span></td>
+            <td style="text-align:center;width:44px;font-weight:600;">${v.qNum ? `Q${v.qNum}` : '—'}</td>
+            <td>${v.meaning ? escapeHtml(v.meaning) : '<span class="pr-vocab-blank"></span>'}</td>
+          </tr>
+        `).join('');
+
+        area.innerHTML = `
+          <div class="pr-header">
+            <div>
+              <div class="pr-meta">HO CHI MINH CITY DOET · BUI THI XUAN HIGH SCHOOL</div>
+              <h1>VOCABULARY NOTEBOOK — GRADE 12 ENGLISH (CODE 1287)</h1>
+            </div>
+            <div class="pr-meta" style="text-align:right;">
+              ${studentLine}
+              Total saved: <strong>${state.vocab.length}</strong><br/>
+              Exported: ${escapeHtml(exportedAt)}
+            </div>
+          </div>
+          <div class="pr-vocab-summary">
+            <span class="pr-vocab-pill">All Entries: ${state.vocab.length}</span>
+            ${summaryPills}
+          </div>
+          <table class="pr-vocab-table">
+            <thead>
+              <tr>
+                <th style="text-align:center;width:30px;">#</th>
+                <th style="width:32%;">Word / Phrase</th>
+                <th style="width:94px;">Type</th>
+                <th style="text-align:center;width:44px;">Q#</th>
+                <th>Vietnamese Meaning / Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+          <div class="pr-footer">MS. UYEN · Grade 12 English · First Semester Final Exam (Code 1287) · Saved Vocabulary Notebook</div>
+        `;
+        printWithTitle('BTX_Eng12_1287_Vocab_Notebook');
+      }
+
+      // Printable A4 PDF Reports
+      function printReport(type) {
+        const area = $('printArea');
+        const isSubmission = type === 'submission';
+        const sName = $('stuName').value.trim() || 'Student';
+        const sClass = $('stuClass').value.trim() || '-';
+        const sId = $('stuId').value.trim() || '-';
+        const answers = state.modeState.test.answers;
+
+        let headerMeta = '';
+        let summaryBlock = '';
+        if (isSubmission) {
+          let correct = 0, wrong = 0, skipped = 0;
+          QUESTIONS.forEach(q => {
+            const p = answers[q.id];
+            if (p === undefined) skipped++;
+            else if (p === q.ans) correct++;
+            else wrong++;
+          });
+          const score10 = ((correct / 40) * 10).toFixed(2);
+          headerMeta = `Student: <strong>${escapeHtml(sName)}</strong> · Class: ${escapeHtml(sClass)} · ID: ${escapeHtml(sId)}<br/>Submitted: ${escapeHtml(state.submittedAt || new Date().toLocaleString())} · Time: ${formatTime(state.timeSpentSec)} / 60:00`;
+          summaryBlock = `
+            <div class="pr-box">
+              <strong>TOTAL SCORE: ${correct}/40 correct · ${score10} / 10.00</strong> (Correct: ${correct} · Wrong: ${wrong} · Skipped: ${skipped})
+            </div>
+            <table class="pr-table">
+              <thead><tr><th>Section</th><th>Qs</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Accuracy</th></tr></thead>
+              <tbody>
+                ${SECTIONS.map(sec => {
+                  const qs = QUESTIONS.filter(q => q.section === sec.key);
+                  let c = 0, w = 0, s = 0;
+                  qs.forEach(q => { const p = answers[q.id]; if (p === undefined) s++; else if (p === q.ans) c++; else w++; });
+                  return `<tr><td>${sec.label}</td><td>${qs.length}</td><td>${c}</td><td>${w}</td><td>${s}</td><td>${Math.round(c / qs.length * 100)}%</td></tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          `;
+        } else {
+          headerMeta = `OFFICIAL ANSWER KEY &amp; NOTES · Bui Thi Xuan High School · Code 1287`;
+          summaryBlock = `
+            <div class="pr-key-grid">
+              ${QUESTIONS.map(q => `<div class="pr-key-cell"><strong>${q.id}.</strong> ${LETTERS[q.ans]}</div>`).join('')}
+            </div>
+          `;
+        }
+
+        const bodyHtml = SECTIONS.map(sec => {
+          const qs = QUESTIONS.filter(q => q.section === sec.key);
+          const pid = qs[0].pid;
+          return `
+            <h3 style="margin:12px 0 4px;font-size:11pt;">${sec.full}</h3>
+            <p style="font-style:italic;font-size:9pt;margin-bottom:6px;">${sec.rubric}</p>
+            ${pid ? `<div class="pr-passage">${PASSAGES[pid].html}</div>` : ''}
+            ${qs.map(q => {
+              const p = isSubmission ? answers[q.id] : q.ans;
+              const statusStr = isSubmission
+                ? (p === undefined ? 'Skipped' : (p === q.ans ? `✓ ${LETTERS[p]}` : `✗ Selected ${LETTERS[p]} (Ans: ${LETTERS[q.ans]})`))
+                : `Ans: ${LETTERS[q.ans]}`;
+              const collocStr = q.colloc && q.colloc.length ? `<br/><em>Colloc:</em> ${q.colloc.map(c => `${escapeHtml(c[0])} (${escapeHtml(c[1])})`).join('; ')}` : '';
+              const vocabStr = q.vocab && q.vocab.length ? `<br/><em>Vocab:</em> ${q.vocab.map(v => `${escapeHtml(v[0])} (${escapeHtml(v[1])})`).join('; ')}` : '';
+              return `
+                <div class="pr-q">
+                  <div><strong>Question ${q.id}:</strong> ${q.stem} <span style="font-family:Inter,sans-serif;font-size:8.5pt;font-weight:700;">[${statusStr}]</span></div>
+                  <div style="font-size:9pt;margin:2px 0;">${q.opts.map((o, i) => `<strong>${LETTERS[i]}.</strong> ${escapeHtml(o)}`).join(' &nbsp;&nbsp; ')}</div>
+                  <div class="pr-exp"><strong>${LETTERS[q.ans]}.</strong> ${escapeHtml(q.exp)}${q.trap ? ` <strong>[TRAP]</strong> ${escapeHtml(q.trap)}` : ''}${collocStr}${vocabStr}</div>
+                </div>
+              `;
+            }).join('')}
+          `;
+        }).join('');
+
+        area.innerHTML = `
+          <div class="pr-header">
+            <div>
+              <div class="pr-meta">HO CHI MINH CITY DOET · BUI THI XUAN HIGH SCHOOL</div>
+              <h1>GRADE 12 ENGLISH — FIRST SEMESTER FINAL EXAM (CODE 1287)</h1>
+            </div>
+            <div class="pr-meta" style="text-align:right;">${headerMeta}</div>
+          </div>
+          ${summaryBlock}
+          ${bodyHtml}
+        `;
+        printWithTitle(isSubmission ? 'BTX_Eng12_1287_Submission_Report' : 'BTX_Eng12_1287_Answer_Key');
+      }
+
+      // Split Resizer Persistence
+      function applySplitRatio(pct) {
+        const clamped = Math.max(26, Math.min(74, pct));
+        document.documentElement.style.setProperty('--left-ratio', `${clamped}fr`);
+        document.documentElement.style.setProperty('--right-ratio', `${100 - clamped}fr`);
+        $('splitBadge').textContent = `${Math.round(clamped)}% · ${Math.round(100 - clamped)}%`;
+        try { sessionStorage.setItem(SPLIT_STORAGE_KEY, String(clamped)); } catch (e) {}
+      }
+
+      try {
+        const savedRatio = parseFloat(sessionStorage.getItem(SPLIT_STORAGE_KEY));
+        if (!Number.isNaN(savedRatio)) applySplitRatio(savedRatio);
+      } catch (e) {}
+
+      // Event Listeners
+      function bindEvents() {
+        // Hero controls
+        $('timerToggleBtn').addEventListener('click', () => {
+          state.timerRunning = !state.timerRunning;
+          $('timerToggleBtn').textContent = state.timerRunning ? '❚❚' : '▶';
+          showToast(state.timerRunning ? 'Timer resumed' : 'Timer paused');
+        });
+
+        $('soundToggleBtn').addEventListener('click', () => {
+          state.soundOn = !state.soundOn;
+          $('soundToggleBtn').textContent = state.soundOn ? 'Sound ON' : 'Sound OFF';
+          $('soundToggleBtn').classList.toggle('active', state.soundOn);
+        });
+
+        $('answerKeyPdfBtn').addEventListener('click', () => printReport('key'));
+
+        $('fullscreenBtn').addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.().catch(() => {});
+          } else {
+            document.exitFullscreen?.().catch(() => {});
+          }
+        });
+
+        // Mode Switch
+        $('modeTestBtn').addEventListener('click', () => {
+          if (state.mode === 'test') return;
+          cacheCurrentPassageHtml();
+          state.mode = 'test';
+          state.reviewWrongOnly = false;
+          state.showingResults = state.modeState.test.submitted;
+          renderAll();
+        });
+
+        $('modePracticeBtn').addEventListener('click', () => {
+          if (state.mode === 'practice') return;
+          cacheCurrentPassageHtml();
+          state.mode = 'practice';
+          state.reviewWrongOnly = false;
+          state.showingResults = false;
+          renderAll();
+        });
+
+        // View Switch
+        $('viewFocusBtn').addEventListener('click', () => {
+          cacheCurrentPassageHtml();
+          state.view = 'focus';
+          state.showingResults = false;
+          renderAll();
+        });
+
+        $('viewPaperBtn').addEventListener('click', () => {
+          cacheCurrentPassageHtml();
+          state.view = 'paper';
+          state.showingResults = false;
+          renderAll();
+        });
+
+        // Action buttons
+        $('submitTestBtn').addEventListener('click', () => submitTest(false));
+        $('submitBottomBtn').addEventListener('click', () => submitTest(false));
+        $('submitOmrBtn').addEventListener('click', () => submitTest(false));
+        $('resultsSummaryBtn').addEventListener('click', () => { state.showingResults = true; renderAll(); });
+        $('exportPdfBtn').addEventListener('click', () => printReport('submission'));
+        $('resExportPdfBtn').addEventListener('click', () => printReport('submission'));
+
+        const enterReviewWrong = () => {
+          const list = getWrongOrSkippedIndices();
+          if (!list.length) return;
+          state.reviewWrongOnly = true;
+          state.showingResults = false;
+          state.view = 'focus';
+          state.currentIdx = list[0];
+          renderAll();
+        };
+        $('reviewWrongBtn').addEventListener('click', enterReviewWrong);
+        $('resReviewWrongBtn').addEventListener('click', enterReviewWrong);
+        $('resReviewAllBtn').addEventListener('click', () => {
+          state.reviewWrongOnly = false;
+          state.showingResults = false;
+          state.view = 'focus';
+          state.currentIdx = 0;
+          renderAll();
+        });
+        $('exitReviewBtn').addEventListener('click', () => {
+          state.reviewWrongOnly = false;
+          renderStatusBar();
+        });
+
+        const handleReset = async () => {
+          const ok = await openDialog({
+            title: 'Reset All Progress?',
+            message: 'This will clear all answers in the current mode and reset the timer if in Test Mode. Your Vocab Notebook will remain saved.',
+            showCancel: true,
+            okText: 'Reset All'
+          });
+          if (!ok) return;
+          if (state.mode === 'test') {
+            state.modeState.test = { answers: {}, submitted: false };
+            state.timerLeft = TOTAL_SECONDS;
+            state.showingResults = false;
+            startTimer();
+          } else {
+            state.modeState.practice = { answers: {}, revealed: {} };
+          }
+          state.reviewWrongOnly = false;
+          state.currentIdx = 0;
+          Object.keys(PASSAGES).forEach(k => { state.passageHtmlCache[k] = PASSAGES[k].html; });
+          renderAll();
+          showToast('Reset complete.');
+        };
+        $('resetAllBtn').addEventListener('click', handleReset);
+        $('resResetBtn').addEventListener('click', handleReset);
+
+        // Live sync student info to Full Paper view
+        ['stuName', 'stuClass', 'stuId'].forEach(id => {
+          $(id).addEventListener('input', () => {
+            if (state.view === 'paper') renderPaperView();
+          });
+        });
+
+        // Section tabs
+        $('sectionTabs').addEventListener('click', e => {
+          const btn = e.target.closest('.sec-tab');
+          if (!btn) return;
+          const secKey = btn.dataset.sec;
+          const firstIdx = QUESTIONS.findIndex(q => q.section === secKey);
+          if (firstIdx >= 0) goToQuestion(firstIdx);
+        });
+
+        // Pills grid
+        $('pillsGrid').addEventListener('click', e => {
+          const btn = e.target.closest('.q-pill');
+          if (!btn) return;
+          goToQuestion(Number(btn.dataset.qidx));
+        });
+
+        // Bottom nav
+        $('prevBtn').addEventListener('click', () => stepQuestion(-1));
+        $('nextBtn').addEventListener('click', () => stepQuestion(1));
+        $('showAnsBtn').addEventListener('click', () => {
+          const q = QUESTIONS[state.currentIdx];
+          state.modeState.practice.revealed[q.id] = true;
+          renderFocusView();
+          renderStatusBar();
+        });
+        $('openVocabBtn').addEventListener('click', () => openVocabModal());
+
+        // Focus view option clicks & chip save
+        $('questionPane').addEventListener('click', e => {
+          const saveBtn = e.target.closest('.chip-save-btn');
+          if (saveBtn) {
+            addVocabEntry({
+              word: saveBtn.dataset.saveWord,
+              cat: saveBtn.dataset.saveCat,
+              meaning: saveBtn.dataset.saveMean,
+              qNum: Number(saveBtn.dataset.saveQ)
+            });
+            return;
+          }
+          const optBtn = e.target.closest('.opt-btn');
+          if (optBtn && !optBtn.disabled) {
+            selectOption(QUESTIONS[state.currentIdx].id, Number(optBtn.dataset.opt));
+          }
+        });
+
+        // Full Paper option clicks, chip save & OMR
+        $('paperSheet').addEventListener('click', e => {
+          const saveBtn = e.target.closest('.chip-save-btn');
+          if (saveBtn) {
+            addVocabEntry({
+              word: saveBtn.dataset.saveWord,
+              cat: saveBtn.dataset.saveCat,
+              meaning: saveBtn.dataset.saveMean,
+              qNum: Number(saveBtn.dataset.saveQ)
+            });
+            return;
+          }
+          const optBtn = e.target.closest('.paper-opt');
+          if (optBtn && !optBtn.disabled) {
+            const qId = Number(optBtn.dataset.pq);
+            state.currentIdx = QUESTIONS.findIndex(q => q.id === qId);
+            selectOption(qId, Number(optBtn.dataset.popt));
+          }
+        });
+
+        $('omrBody').addEventListener('click', e => {
+          const bub = e.target.closest('.omr-bubble');
+          if (bub && !bub.disabled) {
+            const qId = Number(bub.dataset.omrq);
+            state.currentIdx = QUESTIONS.findIndex(q => q.id === qId);
+            selectOption(qId, Number(bub.dataset.omropt));
+            return;
+          }
+          const row = e.target.closest('.omr-row');
+          if (row) {
+            const qId = Number(row.dataset.omrjump);
+            goToQuestion(QUESTIONS.findIndex(q => q.id === qId));
+          }
+        });
+
+        // Highlighter Toolbar clicks (both bars)
+        ['focusHlBar', 'paperHlBar'].forEach(id => {
+          $(id).addEventListener('click', e => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const act = btn.dataset.act;
+            if (act === 'toggle-hl') {
+              state.hlActive = !state.hlActive;
+              state.eraserOn = false;
+              document.body.classList.remove('eraser-on');
+              renderHlToolbars();
+              showToast(state.hlActive ? `Highlighter ON (${state.hlColor})` : 'Highlighter OFF');
+            } else if (act === 'color') {
+              state.hlColor = btn.dataset.color;
+              state.hlActive = true;
+              state.eraserOn = false;
+              document.body.classList.remove('eraser-on');
+              renderHlToolbars();
+            } else if (act === 'eraser') {
+              state.eraserOn = !state.eraserOn;
+              document.body.classList.toggle('eraser-on', state.eraserOn);
+              renderHlToolbars();
+              showToast(state.eraserOn ? 'Eraser ON: click any highlight to remove' : 'Eraser OFF');
+            } else if (act === 'vocab') {
+              const selText = window.getSelection()?.toString().trim() || '';
+              openVocabModal(selText);
+            }
+          });
+
+          $(id).addEventListener('dblclick', e => {
+            const btn = e.target.closest('[data-act="eraser"]');
+            if (!btn) return;
+            const q = QUESTIONS[state.currentIdx];
+            if (q && q.pid) {
+              state.passageHtmlCache[q.pid] = PASSAGES[q.pid].html;
+              renderAll();
+              showToast('Cleared highlights in current passage.');
+            } else if (state.view === 'focus') {
+              renderFocusView();
+              showToast('Cleared highlights in current question.');
+            }
+          });
+        });
+
+        // Click on highlighted span in Eraser mode
+        document.addEventListener('click', e => {
+          const mk = e.target.closest('mark.user-hl');
+          if (mk && state.eraserOn) {
+            const parent = mk.parentNode;
+            while (mk.firstChild) parent.insertBefore(mk.firstChild, mk);
+            parent.removeChild(mk);
+            parent.normalize();
+            cacheCurrentPassageHtml();
+          }
+        });
+
+        // Selection floating tooltip
+        document.addEventListener('mouseup', checkSelectionForTooltip);
+        $('selectionTooltip').addEventListener('click', e => {
+          const dot = e.target.closest('.sel-dot');
+          if (dot) {
+            applyHighlight(dot.dataset.hl);
+            return;
+          }
+          if (e.target.closest('#selSaveBtn')) {
+            const selText = window.getSelection()?.toString().trim() || '';
+            hideSelectionTooltip();
+            openVocabModal(selText);
+          }
+        });
+
+        // Split Resizer Pointer Dragging
+        const resizer = $('splitResizer');
+        let dragging = false;
+        resizer.addEventListener('pointerdown', e => {
+          dragging = true;
+          resizer.classList.add('dragging');
+          resizer.setPointerCapture(e.pointerId);
+        });
+        resizer.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          const rect = $('focusView').getBoundingClientRect();
+          const pct = ((e.clientX - rect.left) / rect.width) * 100;
+          applySplitRatio(pct);
+        });
+        resizer.addEventListener('pointerup', e => {
+          dragging = false;
+          resizer.classList.remove('dragging');
+          try { resizer.releasePointerCapture(e.pointerId); } catch (err) {}
+        });
+        resizer.addEventListener('dblclick', () => {
+          applySplitRatio(50);
+          showToast('Split reset to 50% / 50%');
+        });
+
+        // Close modals
+        document.querySelectorAll('[data-close]').forEach(btn => {
+          btn.addEventListener('click', () => $(btn.dataset.close).classList.remove('open'));
+        });
+        document.querySelectorAll('.modal-backdrop').forEach(bd => {
+          bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
+        });
+
+        // Vocab Form
+        $('vocabAddForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const word = $('vWordInput').value.trim();
+          const cat = $('vCatInput').value;
+          const meaning = $('vMeaningInput').value.trim();
+          const qNum = QUESTIONS[state.currentIdx]?.id || null;
+          if (addVocabEntry({ word, cat, meaning, qNum })) {
+            $('vWordInput').value = '';
+            $('vMeaningInput').value = '';
+            renderVocabModal();
+          }
+        });
+
+        $('vocabFilterTabs').addEventListener('click', e => {
+          const btn = e.target.closest('.sec-tab');
+          if (!btn) return;
+          state.vocabFilter = btn.dataset.vcat;
+          renderVocabModal();
+        });
+
+        $('vocabList').addEventListener('click', e => {
+          const del = e.target.closest('[data-vdel]');
+          if (!del) return;
+          state.vocab = state.vocab.filter(v => v.id !== del.dataset.vdel);
+          saveVocabStore();
+          renderVocabModal();
+        });
+
+        $('vocabList').addEventListener('input', e => {
+          const inp = e.target.closest('[data-vmean]');
+          if (!inp) return;
+          const item = state.vocab.find(v => v.id === inp.dataset.vmean);
+          if (item) {
+            item.meaning = inp.value;
+            saveVocabStore();
+          }
+        });
+
+        $('vCopyAllBtn').addEventListener('click', () => {
+          const txt = state.vocab.map(v => `${v.word} [${v.cat}]${v.qNum ? ` (Q${v.qNum})` : ''} — ${v.meaning}`).join('\n');
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Copied all vocabulary to clipboard.');
+        });
+
+        $('vExportTxtBtn').addEventListener('click', () => {
+          const txt = state.vocab.map(v => `${v.word} [${v.cat}]${v.qNum ? ` (Q${v.qNum})` : ''} — ${v.meaning}`).join('\n');
+          downloadFile('BTX_Eng12_1287_Vocab.txt', txt, 'text/plain;charset=utf-8');
+        });
+
+        $('vExportCsvBtn').addEventListener('click', () => {
+          const rows = [['Word/Phrase', 'Category', 'Question', 'Meaning']];
+          state.vocab.forEach(v => rows.push([v.word, v.cat, v.qNum ? `Q${v.qNum}` : '', v.meaning]));
+          const csv = '\uFEFF' + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
+          downloadFile('BTX_Eng12_1287_Vocab.csv', csv, 'text/csv;charset=utf-8');
+        });
+
+        $('vExportPdfBtn').addEventListener('click', () => printVocabPdf());
+
+        $('vClearAllBtn').addEventListener('click', async () => {
+          if (!state.vocab.length) return;
+          const ok = await openDialog({
+            title: 'Clear Vocabulary Notebook?',
+            message: 'Are you sure you want to delete all saved vocabulary entries?',
+            showCancel: true,
+            okText: 'Clear All'
+          });
+          if (!ok) return;
+          state.vocab = [];
+          saveVocabStore();
+          renderVocabModal();
+        });
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', e => {
+          const tag = document.activeElement?.tagName;
+          if (e.key === 'Escape') {
+            $('vocabModal').classList.remove('open');
+            $('dialogModal').classList.remove('open');
+            hideSelectionTooltip();
+            return;
+          }
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+          if (e.key === 'ArrowLeft') { e.preventDefault(); stepQuestion(-1); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); stepQuestion(1); }
+          else if (['a', 'b', 'c', 'd'].includes(e.key.toLowerCase()) && state.view === 'focus' && !state.showingResults) {
+            selectOption(QUESTIONS[state.currentIdx].id, LETTERS.indexOf(e.key.toUpperCase()));
+          } else if (e.key === ' ' && state.mode === 'practice' && state.view === 'focus') {
+            e.preventDefault();
+            state.modeState.practice.revealed[QUESTIONS[state.currentIdx].id] = true;
+            renderFocusView();
+            renderStatusBar();
+          } else if (e.key.toLowerCase() === 'h') {
+            state.hlActive = !state.hlActive;
+            state.eraserOn = false;
+            document.body.classList.remove('eraser-on');
+            renderHlToolbars();
+            showToast(state.hlActive ? `Highlighter ON (${state.hlColor})` : 'Highlighter OFF');
+          } else if (e.key.toLowerCase() === 'v') {
+            e.preventDefault();
+            openVocabModal();
+          }
+        });
+      }
+
+      // Boot
+      bindEvents();
+      startTimer();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
